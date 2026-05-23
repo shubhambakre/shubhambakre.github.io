@@ -1,899 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shubham Bakre — Senior Software Engineer · AI</title>
-  <meta name="description" content="Senior Software Engineer building production AI systems at Walmart Global Tech. LLM pipelines, distributed data platforms, backend at scale. Sketching an AI startup in Mountain View." />
-  <meta name="author" content="Shubham Bakre" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://shubhambakre.com/" />
-  <meta property="og:title" content="Shubham Bakre — Senior Software Engineer · AI" />
-  <meta property="og:description" content="Production AI systems · Go · Vertex AI · BigQuery · Spark at scale." />
-  <meta property="og:image" content="https://shubhambakre.com/assets/og-share.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Shubham Bakre — Senior Software Engineer building production AI at scale" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Shubham Bakre — Senior Software Engineer · AI" />
-  <meta name="twitter:description" content="Production AI systems · Go · Vertex AI · BigQuery · Spark at scale." />
-  <meta name="twitter:image" content="https://shubhambakre.com/assets/og-share.png" />
-  <link rel="canonical" href="https://shubhambakre.com/" />
-  <meta name="robots" content="index, follow" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="apple-touch-icon" href="/assets/photo.jpg" />
-  <meta name="theme-color" content="#0b0b0c" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Shubham Bakre","url":"https://shubhambakre.com","image":"https://shubhambakre.com/assets/photo.jpg","jobTitle":"Senior Software Engineer","worksFor":{"@type":"Organization","name":"Walmart"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Arizona State University"}],"email":"shubhambakre@gmail.com","sameAs":["https://linkedin.com/in/shubhambakre","https://github.com/shubhambakre"]}
-  </script>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"ItemList","name":"Open-source projects by Shubham Bakre","itemListElement":[
-   {"@type":"SoftwareSourceCode","position":1,"name":"go-llm-gateway","description":"Production API gateway for LLM requests with per-IP rate limiting, atomic cost tracking, structured logging, and primary→fallback model failover. Zero external dependencies.","programmingLanguage":"Go","codeRepository":"https://github.com/shubhambakre/go-llm-gateway","author":{"@type":"Person","name":"Shubham Bakre"}},
-   {"@type":"SoftwareSourceCode","position":2,"name":"vertex-ai-rag-pipeline","description":"End-to-end RAG pipeline on Google Vertex AI with BigQuery Vector Search, LangChain orchestration, semantic retrieval with grounding.","programmingLanguage":"Python","codeRepository":"https://github.com/shubhambakre/vertex-ai-rag-pipeline","author":{"@type":"Person","name":"Shubham Bakre"}},
-   {"@type":"SoftwareSourceCode","position":3,"name":"llm-eval-harness","description":"Evaluation framework for LLM outputs — faithfulness scoring, correctness vs ground truth, LLM-as-judge, batch runner with CSV/JSON export. CI-ready.","programmingLanguage":"Python","codeRepository":"https://github.com/shubhambakre/llm-eval-harness","author":{"@type":"Person","name":"Shubham Bakre"}},
-   {"@type":"SoftwareSourceCode","position":4,"name":"omnimart-ratings-reviews","description":"Hexagonal-architecture ratings & reviews service in Go with dual REST APIs, cursor-based pagination, full integration tests, deployed docs site.","programmingLanguage":"Go","codeRepository":"https://github.com/shubhambakre/omnimart-ratings-reviews","author":{"@type":"Person","name":"Shubham Bakre"}}
-  ]}
-  </script>
-<style>
-  /* ─── Tokens ─────────────────────────────────────── */
-  :root {
-    --bg:           #0b0b0c;
-    --bg-soft:      #131315;
-    --fg:           #ededeb;
-    --fg2:          #c5c3bf;
-    --muted:        #8e8c87;
-    --subtle:       #5d5b56;
-    --whisper:      #3a3835;
-    --line:         rgba(255,255,255,0.06);
-    --line-2:       rgba(255,255,255,0.10);
-    --line-3:       rgba(255,255,255,0.16);
-    --accent:       #c3a875;
-    --accent-soft:  rgba(195,168,117,0.12);
-    --accent-line:  rgba(195,168,117,0.30);
-    --green:        #7eb98a;
-    --maxw-side:    360px;
-    --pad:          clamp(24px, 4vw, 56px);
-  }
-
-  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body {
-    background:var(--bg);
-    color:var(--fg);
-    font-family:'Inter','-apple-system',BlinkMacSystemFont,'Segoe UI',sans-serif;
-    font-feature-settings:'cv11','ss01','ss03','cv02';
-    -webkit-font-smoothing:antialiased;
-    font-size:15px; line-height:1.65;
-    letter-spacing:-0.005em;
-    min-height:100vh;
-  }
-  ::selection { background:var(--accent-soft); color:var(--fg); }
-
-  a { color:inherit; text-decoration:none; }
-  button { font:inherit; cursor:pointer; border:none; background:none; color:inherit; }
-  img { display:block; max-width:100%; }
-  .mono { font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace; }
-
-  /* ─── Page grid ──────────────────────────────────── */
-  .page {
-    max-width:1280px; margin:0 auto;
-    padding:0 var(--pad);
-    display:grid;
-    grid-template-columns:1fr 1.35fr;
-    gap:clamp(40px,6vw,96px);
-    min-height:100vh;
-  }
-  @media (max-width: 920px) {
-    .page { grid-template-columns:1fr; gap:36px; padding-top:60px; }
-  }
-
-  /* ─── Sidebar ────────────────────────────────────── */
-  aside {
-    position:sticky; top:0;
-    max-height:100vh;
-    padding:clamp(56px,8vh,96px) 0 36px;
-    display:flex; flex-direction:column;
-    justify-content:space-between;
-    gap:32px;
-  }
-  @media (max-width: 920px) {
-    aside { position:relative; padding:0; max-height:none; }
-  }
-
-  .side-top { max-width:var(--maxw-side); }
-  .side-avatar {
-    width:46px; height:46px; border-radius:50%;
-    overflow:hidden; flex-shrink:0;
-    border:1px solid var(--line-2);
-    background:linear-gradient(135deg,#c3a875,#7eb98a);
-    display:flex; align-items:center; justify-content:center;
-    font-size:13px; font-weight:600; color:#fff;
-    margin-bottom:22px;
-  }
-  .side-avatar img { width:100%; height:100%; object-fit:cover; }
-
-  .side-name {
-    font-size:clamp(34px,3.6vw,46px);
-    font-weight:300; letter-spacing:-0.03em;
-    line-height:1.05; color:var(--fg);
-    margin-bottom:8px;
-  }
-  .side-role {
-    font-size:16px; font-weight:400;
-    color:var(--fg2); letter-spacing:-0.01em;
-    margin-bottom:14px;
-  }
-  .side-bio {
-    font-size:14px; color:var(--muted);
-    line-height:1.65; max-width:340px;
-    margin-bottom:32px;
-  }
-  .side-bio strong { color:var(--fg2); font-weight:500; }
-
-  .side-status {
-    display:inline-flex; align-items:center; gap:9px;
-    font-family:'JetBrains Mono',monospace;
-    font-size:11px; letter-spacing:0.04em;
-    color:var(--fg2);
-    padding:6px 12px; border-radius:100px;
-    background:var(--bg-soft);
-    border:1px solid var(--line-2);
-  }
-  .pulse {
-    width:6px; height:6px; border-radius:50%;
-    background:var(--green);
-    box-shadow:0 0 0 0 rgba(126,185,138,0.55);
-    animation:pulse 2.4s infinite;
-  }
-  @keyframes pulse { 70% { box-shadow:0 0 0 7px rgba(126,185,138,0); } 100% { box-shadow:0 0 0 0 rgba(126,185,138,0); } }
-
-  /* Sidebar nav */
-  nav.toc {
-    margin-top:42px;
-    display:flex; flex-direction:column; gap:1px;
-  }
-  nav.toc a {
-    display:flex; align-items:center; gap:14px;
-    padding:5px 0;
-    font-family:'JetBrains Mono',monospace;
-    font-size:11.5px; letter-spacing:0.18em;
-    color:var(--subtle); text-transform:uppercase;
-    transition:color .18s;
-  }
-  nav.toc a:hover, nav.toc a.active { color:var(--fg); }
-  nav.toc a .bar {
-    height:1px; width:24px; background:var(--whisper);
-    transition:width .22s ease, background .22s ease;
-  }
-  nav.toc a:hover .bar, nav.toc a.active .bar {
-    width:48px; background:var(--fg);
-  }
-
-  /* Sidebar bottom */
-  .side-bottom { display:flex; flex-direction:column; gap:18px; max-width:var(--maxw-side); }
-  .socials {
-    display:flex; gap:6px;
-  }
-  .socials a {
-    width:36px; height:36px; border-radius:8px;
-    display:flex; align-items:center; justify-content:center;
-    color:var(--muted);
-    transition:color .18s, background .18s, border-color .18s;
-    border:1px solid var(--line);
-  }
-  .socials a:hover { color:var(--fg); background:var(--bg-soft); border-color:var(--line-2); }
-  .socials svg { width:14px; height:14px; }
-
-  .kbd-hint {
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'JetBrains Mono',monospace;
-    font-size:10.5px; color:var(--subtle);
-    letter-spacing:0.08em;
-  }
-  .kbd-hint kbd {
-    display:inline-block;
-    padding:2px 6px; min-width:18px; text-align:center;
-    font-family:'JetBrains Mono',monospace;
-    font-size:10px; color:var(--fg2);
-    background:rgba(255,255,255,0.04);
-    border:1px solid var(--line-2);
-    border-bottom-width:2px;
-    border-radius:4px;
-  }
-
-  /* ─── Main column ────────────────────────────────── */
-  main { padding:clamp(56px,8vh,96px) 0 96px; min-width:0; }
-  section { padding:0 0 96px; scroll-margin-top:40px; }
-  section:last-of-type { padding-bottom:48px; }
-
-  .eyebrow {
-    font-family:'JetBrains Mono',monospace;
-    font-size:10.5px; font-weight:500;
-    letter-spacing:0.22em; text-transform:uppercase;
-    color:var(--accent);
-    margin-bottom:28px;
-    display:flex; align-items:center; gap:14px;
-  }
-  .eyebrow::before { content:''; width:24px; height:1px; background:var(--accent-line); }
-
-  /* ─── Hero ───────────────────────────────────────── */
-  .hero h1 {
-    font-size:clamp(28px,3vw,38px);
-    font-weight:300; line-height:1.25;
-    letter-spacing:-0.025em; color:var(--fg);
-    margin-bottom:22px;
-    max-width:24ch;
-  }
-  .hero h1 em {
-    font-style:normal; color:var(--muted);
-    font-weight:300;
-  }
-  .stream {
-    font-family:'JetBrains Mono',monospace;
-    font-size:13.5px; color:var(--fg2);
-    line-height:1.7; max-width:60ch;
-    margin-bottom:36px;
-    min-height:5.1em;
-  }
-  .stream .cur {
-    display:inline-block; width:8px; height:14px;
-    background:var(--accent); margin-left:2px;
-    vertical-align:middle;
-    animation:blink 1s step-end infinite;
-  }
-  .stream .cur.done { animation:blink 1s step-end infinite; opacity:0.6; }
-  @keyframes blink { 50% { opacity:0; } }
-
-  .hero-meta {
-    display:flex; flex-wrap:wrap; gap:24px;
-    font-family:'JetBrains Mono',monospace;
-    font-size:11.5px; color:var(--muted);
-    letter-spacing:0.04em;
-    padding-top:24px; border-top:1px solid var(--line);
-  }
-  .hero-meta strong { color:var(--fg2); font-weight:500; }
-
-  /* ─── About ──────────────────────────────────────── */
-  .prose p { color:var(--fg2); font-size:15.5px; line-height:1.78; margin-bottom:18px; max-width:62ch; }
-  .prose p:last-child { margin-bottom:0; }
-  .prose a { color:var(--accent); border-bottom:1px solid var(--accent-line); transition:border-color .2s; }
-  .prose a:hover { border-bottom-color:var(--accent); }
-  .prose strong { color:var(--fg); font-weight:500; }
-
-  /* ─── Experience ─────────────────────────────────── */
-  .roles { display:flex; flex-direction:column; gap:8px; }
-  .role {
-    display:grid; grid-template-columns:130px 1fr;
-    gap:24px; padding:18px 0;
-    border-top:1px solid var(--line);
-    transition:border-color .2s;
-  }
-  .role:last-child { border-bottom:1px solid var(--line); }
-  .role:hover { border-top-color:var(--line-3); }
-  .role:hover + .role { border-top-color:var(--line-3); }
-  .role-date {
-    font-family:'JetBrains Mono',monospace;
-    font-size:11.5px; color:var(--subtle);
-    letter-spacing:0.04em; padding-top:3px;
-  }
-  .role-title { color:var(--fg); font-size:15.5px; font-weight:500; margin-bottom:2px; }
-  .role-org { color:var(--muted); font-size:13.5px; margin-bottom:8px; }
-  .role-desc { color:var(--muted); font-size:13.5px; line-height:1.65; max-width:58ch; }
-  @media (max-width:520px) {
-    .role { grid-template-columns:1fr; gap:6px; }
-  }
-
-  /* ─── Work ───────────────────────────────────────── */
-  .work-grid { display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
-  .work {
-    background:var(--bg);
-    padding:22px 24px;
-    display:grid; grid-template-columns:1fr auto;
-    align-items:start; gap:24px;
-    transition:background .2s;
-    position:relative;
-  }
-  .work:hover { background:var(--bg-soft); }
-  .work-h {
-    display:flex; align-items:center; gap:12px;
-    margin-bottom:6px;
-  }
-  .work-name { color:var(--fg); font-size:15px; font-weight:500; letter-spacing:-0.005em; }
-  .work-name svg {
-    width:11px; height:11px; margin-left:4px;
-    opacity:0.4; transition:transform .2s, opacity .2s;
-    display:inline-block; vertical-align:-1px;
-  }
-  .work:hover .work-name svg { opacity:1; transform:translate(2px,-2px); color:var(--accent); }
-  .work-desc { color:var(--muted); font-size:13.5px; line-height:1.6; max-width:54ch; margin-bottom:10px; }
-  .tags { display:flex; flex-wrap:wrap; gap:5px; }
-  .tag {
-    font-family:'JetBrains Mono',monospace;
-    font-size:10px; letter-spacing:0.04em;
-    padding:2.5px 8px; border-radius:4px;
-    color:var(--fg2);
-    background:rgba(255,255,255,0.03);
-    border:1px solid var(--line-2);
-  }
-  .tag.amber { color:var(--accent); border-color:var(--accent-line); background:var(--accent-soft); }
-  .work-meta {
-    font-family:'JetBrains Mono',monospace;
-    font-size:10.5px; color:var(--subtle); letter-spacing:0.04em;
-    white-space:nowrap; padding-top:4px;
-  }
-
-  /* ─── Now ────────────────────────────────────────── */
-  .now-card {
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:24px 26px;
-    background:linear-gradient(135deg,rgba(195,168,117,0.04),transparent 60%);
-  }
-  .now-row {
-    display:grid; grid-template-columns:110px 1fr;
-    gap:20px; padding:10px 0;
-    border-top:1px solid var(--line);
-  }
-  .now-row:first-child { border-top:none; padding-top:0; }
-  .now-key {
-    font-family:'JetBrains Mono',monospace;
-    font-size:10.5px; color:var(--subtle); letter-spacing:0.12em; text-transform:uppercase;
-    padding-top:3px;
-  }
-  .now-val { color:var(--fg2); font-size:14.5px; line-height:1.55; }
-
-  /* ─── Connect ────────────────────────────────────── */
-  .connect-h {
-    font-size:clamp(28px,3vw,36px);
-    font-weight:200; letter-spacing:-0.028em;
-    line-height:1.2; margin-bottom:18px;
-    max-width:18ch;
-  }
-  .connect-h em { font-style:normal; color:var(--muted); font-weight:200; }
-  .connect-p { color:var(--muted); font-size:15px; line-height:1.7; max-width:52ch; margin-bottom:28px; }
-  .connect-actions { display:flex; flex-wrap:wrap; gap:10px; }
-  .btn {
-    display:inline-flex; align-items:center; gap:9px;
-    padding:11px 20px; border-radius:8px;
-    font-size:13.5px; font-weight:500;
-    transition:transform .15s, background .2s, border-color .2s;
-  }
-  .btn svg { width:13px; height:13px; }
-  .btn-p { background:var(--fg); color:var(--bg); }
-  .btn-p:hover { transform:translateY(-1px); background:#fff; }
-  .btn-s { border:1px solid var(--line-2); color:var(--fg2); }
-  .btn-s:hover { background:var(--bg-soft); border-color:var(--line-3); color:var(--fg); }
-
-  /* ─── Footer ─────────────────────────────────────── */
-  footer {
-    margin-top:60px; padding-top:24px;
-    border-top:1px solid var(--line);
-    display:flex; justify-content:space-between; align-items:center;
-    gap:18px; flex-wrap:wrap;
-    font-family:'JetBrains Mono',monospace;
-    font-size:10.5px; color:var(--subtle); letter-spacing:0.04em;
-  }
-  footer a { color:var(--muted); transition:color .2s; }
-  footer a:hover { color:var(--fg); }
-
-  /* ─── ⌘K Command palette ─────────────────────────── */
-  .palette {
-    position:fixed; inset:0; z-index:200;
-    display:none; align-items:flex-start; justify-content:center;
-    padding:14vh 24px 24px;
-    background:rgba(8,8,9,0.66);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
-  }
-  .palette.open { display:flex; }
-  .pal-box {
-    width:100%; max-width:560px;
-    background:var(--bg-soft);
-    border:1px solid var(--line-3);
-    border-radius:12px;
-    box-shadow:0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.02) inset;
-    overflow:hidden;
-    transform:translateY(-8px); opacity:0;
-    transition:transform .22s ease, opacity .22s ease;
-  }
-  .palette.open .pal-box { transform:none; opacity:1; }
-  .pal-input-wrap {
-    display:flex; align-items:center; gap:12px;
-    padding:14px 18px;
-    border-bottom:1px solid var(--line);
-  }
-  .pal-input-wrap svg { width:14px; height:14px; color:var(--muted); }
-  .pal-input {
-    flex:1; background:none; border:none; outline:none;
-    color:var(--fg); font:inherit; font-size:14.5px;
-  }
-  .pal-input::placeholder { color:var(--subtle); }
-  .pal-esc {
-    font-family:'JetBrains Mono',monospace; font-size:10px;
-    color:var(--subtle); letter-spacing:0.06em;
-    padding:3px 7px; border:1px solid var(--line-2); border-radius:4px;
-  }
-  .pal-list {
-    max-height:54vh; overflow-y:auto;
-    padding:6px 0;
-  }
-  .pal-section {
-    font-family:'JetBrains Mono',monospace;
-    font-size:9.5px; letter-spacing:0.2em; text-transform:uppercase;
-    color:var(--subtle); padding:10px 18px 6px;
-  }
-  .pal-item {
-    display:flex; align-items:center; gap:12px;
-    padding:9px 18px;
-    cursor:pointer; color:var(--fg2);
-    font-size:13.5px;
-    border-left:2px solid transparent;
-    transition:background .12s;
-  }
-  .pal-item .ico { width:18px; height:18px; color:var(--muted); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .pal-item .ico svg { width:13px; height:13px; }
-  .pal-item .ttl { flex:1; }
-  .pal-item .hint { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--subtle); letter-spacing:0.04em; }
-  .pal-item.sel {
-    background:rgba(195,168,117,0.08);
-    border-left-color:var(--accent);
-    color:var(--fg);
-  }
-  .pal-item.sel .ico, .pal-item.sel .hint { color:var(--accent); }
-  .pal-empty {
-    padding:32px 18px; text-align:center;
-    color:var(--subtle); font-size:13px;
-  }
-
-  /* ─── Mobile menu trigger ────────────────────────── */
-  .mobile-cmd {
-    display:none; position:fixed; top:14px; right:14px; z-index:50;
-    padding:7px 11px; border-radius:8px;
-    background:var(--bg-soft); border:1px solid var(--line-2);
-    color:var(--fg2); font-family:'JetBrains Mono',monospace;
-    font-size:10.5px; letter-spacing:0.06em;
-  }
-  @media (max-width:920px) { .mobile-cmd { display:block; } }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shubham Bakre - AI & Software Engineer Portfolio.">
+    <title>Shubham Bakre | AI & Software Engineer</title>
+    <!-- Fonts: Inter, Outfit, Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<button class="mobile-cmd" id="mobileCmd">⌘K</button>
-
-<div class="page">
-
-  <!-- ─── SIDEBAR ─── -->
-  <aside>
-    <div class="side-top">
-      <div class="side-avatar"><img src="assets/photo.jpg" alt="" onerror="this.parentNode.innerHTML='SB'"></div>
-      <h1 class="side-name">Shubham Bakre</h1>
-      <div class="side-role">Senior Software Engineer · AI</div>
-      <p class="side-bio">
-        I build <strong>production AI systems</strong> at Walmart Global Tech.
-        Sketching the foundations of an AI startup in Mountain View.
-      </p>
-      <div class="side-status">
-        <span class="pulse"></span>
-        Open to founding-team conversations
-      </div>
-
-      <nav class="toc" id="toc">
-        <a href="#about"><span class="bar"></span>About</a>
-        <a href="#experience"><span class="bar"></span>Experience</a>
-        <a href="#work"><span class="bar"></span>Selected work</a>
-        <a href="#now"><span class="bar"></span>Now</a>
-        <a href="#connect"><span class="bar"></span>Connect</a>
-      </nav>
+    <div id="particle-canvas-container">
+        <canvas id="particle-canvas"></canvas>
     </div>
-
-    <div class="side-bottom">
-      <div class="socials">
-        <a href="https://github.com/shubhambakre" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.07c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.95 10.95 0 015.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55 4.57-1.52 7.86-5.83 7.86-10.91C23.5 5.65 18.35.5 12 .5z"/></svg>
-        </a>
-        <a href="https://linkedin.com/in/shubhambakre" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/></svg>
-        </a>
-        <a href="mailto:shubhambakre@gmail.com" aria-label="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        </a>
-      </div>
-      <div class="kbd-hint">
-        Press <kbd>⌘</kbd><kbd>K</kbd> to navigate
-      </div>
-    </div>
-  </aside>
-
-  <!-- ─── MAIN ─── -->
-  <main>
-
-    <section class="hero" id="hero">
-      <div class="eyebrow">¶ Currently</div>
-      <h1>Shipping LLM systems at <em>Walmart scale</em> — and building the next thing.</h1>
-      <div class="stream" id="stream"><span class="cur"></span></div>
-      <div class="hero-meta">
-        <div><strong>Walmart Global Tech</strong></div>
-        <div>Sunnyvale → Mountain View</div>
-        <div>7+ yrs production</div>
-        <div>MS CS · Arizona State</div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="eyebrow">01 · About</div>
-      <div class="prose">
-        <p>I lead engineering on an LLM-powered chatbot at Walmart that lets business users query a <strong>550-million-SKU</strong> inventory dataset in natural language — zero SQL required. It's built on Vertex AI and BigQuery NL2SQL, and it serves real production traffic every day.</p>
-        <p>Before that, I shipped distributed data platforms at <strong>Choice Hotels</strong>, high-value payment backends at <strong>Zelle</strong>, and ran an ML internship at <strong>American Express</strong>. The thread through all of it: systems that have to be correct, fast, and still readable two years later.</p>
-        <p>Right now I'm in Mountain View sketching the foundations of an AI startup — Go microservices, event-driven architecture, single-table NoSQL, the boring decisions that compound. If you're building something similar, <a href="mailto:shubhambakre@gmail.com">let's talk</a>.</p>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="eyebrow">02 · Experience</div>
-      <div class="roles">
-
-        <div class="role">
-          <div class="role-date">2026 — NOW</div>
-          <div>
-            <div class="role-title">Senior Software Engineer</div>
-            <div class="role-org">Walmart Global Tech · Sunnyvale, CA</div>
-            <div class="role-desc">Lead engineering on an LLM chatbot over 550M-SKU inventory. Vertex AI + BigQuery NL2SQL. Spark ML forecasting. Go and Java backends.</div>
-          </div>
+    
+    <nav class="glass-nav">
+        <div class="nav-brand">SB.</div>
+        <div class="nav-links">
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="lab.html">Lab</a>
+            <a href="https://github.com/shubhambakre" target="_blank">GitHub</a>
         </div>
+    </nav>
 
-        <div class="role">
-          <div class="role-date">2023 — 2026</div>
-          <div>
-            <div class="role-title">Software Engineer III</div>
-            <div class="role-org">Walmart Global Tech · Sunnyvale, CA</div>
-            <div class="role-desc">Distributed inventory systems for omnichannel retail. BigQuery analytics, Airflow DAGs, ML model integration into production fulfilment.</div>
-          </div>
-        </div>
-
-        <div class="role">
-          <div class="role-date">2022 — 2023</div>
-          <div>
-            <div class="role-title">Big Data Engineer</div>
-            <div class="role-org">Choice Hotels · Phoenix, AZ</div>
-            <div class="role-desc">ETL and batch processing on Hadoop and Spark. Airflow orchestration, EMR cluster ops, data quality across reservation systems.</div>
-          </div>
-        </div>
-
-        <div class="role">
-          <div class="role-date">2021 — 2022</div>
-          <div>
-            <div class="role-title">Software Engineer</div>
-            <div class="role-org">Zelle · Early Warning Services</div>
-            <div class="role-desc">High-value payment backend. Java, Spring Boot, REST APIs over PostgreSQL. Strict latency and correctness constraints.</div>
-          </div>
-        </div>
-
-        <div class="role">
-          <div class="role-date">2020</div>
-          <div>
-            <div class="role-title">Machine Learning Intern</div>
-            <div class="role-org">American Express</div>
-            <div class="role-desc">Predictive models for transaction risk signals. Python, TensorFlow, scikit-learn on internal data platform.</div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <section id="work">
-      <div class="eyebrow">03 · Selected work</div>
-      <p style="color:var(--muted);font-size:13.5px;margin:-14px 0 24px;max-width:60ch;">
-        For an interactive architecture diagram, a live semantic-search demo, and a deep-dive essay,
-        <a href="/lab.html" style="color:var(--accent);border-bottom:1px solid var(--accent-line);transition:border-color .2s">visit the Lab&nbsp;↗</a>.
-      </p>
-      <div class="work-grid">
-
-        <a class="work" href="https://github.com/shubhambakre/go-llm-gateway" target="_blank" rel="noopener">
-          <div>
-            <div class="work-h">
-              <span class="work-name">go-llm-gateway
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </span>
+    <main>
+        <header class="hero section-padding" id="hero">
+            <div class="hero-content">
+                <div class="glow-pill">
+                    <span class="pulse-dot"></span> Open to new opportunities
+                </div>
+                <h1 class="hero-title">
+                    Hi, I'm <span class="gradient-text">Shubham</span>.<br>
+                    I build intelligent platforms.
+                </h1>
+                <p class="hero-subtitle">
+                    Software Engineer 3 @ Walmart Labs. Specializing in AI/LLM integrations, distributed backends, and data platforms processing hundreds of millions of events.
+                </p>
+                <div class="hero-actions">
+                    <a href="#experience" class="btn primary-btn">View My Work</a>
+                    <a href="mailto:shubhambakre@gmail.com" class="btn secondary-btn glass-panel">Get In Touch</a>
+                </div>
             </div>
-            <div class="work-desc">Production API gateway for LLM requests — per-IP rate limiting, atomic cost tracking, structured logging, primary→fallback failover. Zero external deps.</div>
-            <div class="tags">
-              <span class="tag amber">Go</span><span class="tag">LLM Infra</span><span class="tag">Rate Limiting</span><span class="tag">Observability</span>
+            <div class="hero-visual">
+                 <div class="terminal-mockup glass-panel glow-effect">
+                     <div class="terminal-header">
+                         <span class="dot red"></span>
+                         <span class="dot yellow"></span>
+                         <span class="dot green"></span>
+                         <div class="terminal-title">vertex-ai-agent ~ bash</div>
+                     </div>
+                     <div class="terminal-body" id="terminal-typing">
+                         <!-- Typed via JS -->
+                     </div>
+                 </div>
             </div>
-          </div>
-          <div class="work-meta">2026</div>
-        </a>
+        </header>
 
-        <a class="work" href="https://github.com/shubhambakre/vertex-ai-rag-pipeline" target="_blank" rel="noopener">
-          <div>
-            <div class="work-h">
-              <span class="work-name">vertex-ai-rag-pipeline
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </span>
+        <section id="experience" class="section-padding">
+            <h2 class="section-heading">Career Journey</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item glass-panel glow-effect fade-in-scroll">
+                    <div class="timeline-date">Feb 2023 - Present</div>
+                    <div class="timeline-content">
+                        <h3>Software Engineer 3</h3>
+                        <h4>Walmart Labs, CA (E-Commerce)</h4>
+                        <ul>
+                            <li><strong>Replenishment & AI Integration:</strong> Designed a data platform processing 550M+ SKUs with predictive analytics and ML models to optimize inventory forecasting.</li>
+                            <li><strong>Database LLM Chatbot Integration:</strong> Developed a natural language database chatbot using Google Vertex AI and MSSQL. Transformed user queries into optimized BigQuery SQL dynamically.</li>
+                            <li><strong>Advanced API Development:</strong> Conducted in-depth analysis and built scalable API-driven microservices using Java Spring Boot, Apache Spark, Airflow, and GCP.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item glass-panel glow-effect fade-in-scroll">
+                    <div class="timeline-date">June 2022 - Feb 2023</div>
+                    <div class="timeline-content">
+                        <h3>Software Engineer 2 - Big Data</h3>
+                        <h4>Choice Hotels, AZ (Hospitality)</h4>
+                        <ul>
+                            <li><strong>Data Analytics Platform Enhancement:</strong> Optimized live data streams and analytics using AWS (Airflow, EC2, EMR, Athena).</li>
+                            <li>Automated legacy system upgrades for extreme reliability and high-availability.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item glass-panel glow-effect fade-in-scroll">
+                    <div class="timeline-date">Feb 2020 - June 2022</div>
+                    <div class="timeline-content">
+                        <h3>Software Engineer</h3>
+                        <h4>Early Warning, AZ (Fintech / Zelle)</h4>
+                        <ul>
+                            <li><strong>Backend Enhancement:</strong> Enhanced the Zelle Payment App backend with Java Spring Boot, Docker, and REST APIs to securely process high-value transactions.</li>
+                            <li><strong>Cloud & AI Integration:</strong> Supported AWS cloud upgrades and implemented a streamlined notification service enabling AI-driven features.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item glass-panel glow-effect fade-in-scroll">
+                    <div class="timeline-date">2018 - 2020</div>
+                    <div class="timeline-content">
+                        <h3>Masters of Computer Science</h3>
+                        <h4>Arizona State University (GPA: 3.7/4.0)</h4>
+                        <ul>
+                            <li>Specialization in Data Mining and Distributed Database Systems.</li>
+                            <li>Served as CSE Tutor for Data Structures and Algorithms.</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-            <div class="work-desc">End-to-end RAG pipeline on Vertex AI. BigQuery Vector Search retrieval, LangChain orchestration, grounding hooks, cost-aware batch processing.</div>
-            <div class="tags">
-              <span class="tag amber">Python</span><span class="tag">Vertex AI</span><span class="tag">RAG</span><span class="tag">LangChain</span>
+        </section>
+
+        <section id="skills" class="section-padding">
+            <h2 class="section-heading">Technical Arsenal</h2>
+            <div class="bento-grid fade-in-scroll">
+                
+                <div class="bento-box glass-panel glow-effect span-2">
+                    <div class="bento-icon">🧠</div>
+                    <h3>AI & Machine Learning</h3>
+                    <p class="bento-desc">LLM Technologies, Prompt Engineering, Model Fine-tuning, Agent Architectures, Vector Databases, Knowledge Graphs, TensorFlow, PyTorch, Scikit-learn.</p>
+                </div>
+
+                <div class="bento-box glass-panel glow-effect">
+                    <div class="bento-icon">💻</div>
+                    <h3>Languages</h3>
+                    <div class="pill-container">
+                        <span class="pill">Python</span>
+                        <span class="pill">Java</span>
+                        <span class="pill">C++</span>
+                        <span class="pill">SQL</span>
+                        <span class="pill">Scala</span>
+                    </div>
+                </div>
+
+                <div class="bento-box glass-panel glow-effect span-vertical">
+                    <div class="bento-icon">⚙️</div>
+                    <h3>Frameworks & Tools</h3>
+                    <div class="pill-container">
+                        <span class="pill">Spring Boot</span>
+                        <span class="pill">Apache Spark</span>
+                        <span class="pill">Hadoop</span>
+                        <span class="pill">Docker</span>
+                        <span class="pill">Git</span>
+                        <span class="pill">PostgreSQL</span>
+                        <span class="pill">MySQL</span>
+                        <span class="pill">SQLite</span>
+                    </div>
+                </div>
+
+                <div class="bento-box glass-panel glow-effect span-2">
+                    <div class="bento-icon">☁️</div>
+                    <h3>Cloud Platforms</h3>
+                    <div class="pill-container">
+                        <span class="pill">GCP</span>
+                        <span class="pill">AWS</span>
+                        <span class="pill">Linux</span>
+                        <span class="pill">Windows</span>
+                    </div>
+                </div>
+                
             </div>
-          </div>
-          <div class="work-meta">2026</div>
-        </a>
+        </section>
 
-        <a class="work" href="https://github.com/shubhambakre/llm-eval-harness" target="_blank" rel="noopener">
-          <div>
-            <div class="work-h">
-              <span class="work-name">llm-eval-harness
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </span>
+        <footer class="glass-panel">
+            <div class="footer-content">
+                <div class="footer-brand">Shubham Bakre</div>
+                <p>&copy; 2026 All Rights Reserved. Built with ❤️ and Modern Web Standards.</p>
+                <div class="footer-links">
+                    <a href="https://github.com/shubhambakre" target="_blank">GitHub</a>
+                    <a href="mailto:shubhambakre@gmail.com">Email</a>
+                </div>
             </div>
-            <div class="work-desc">LLM evaluation framework — faithfulness scoring, correctness vs ground truth, LLM-as-judge, batch runner, CSV/JSON export. CI-ready.</div>
-            <div class="tags">
-              <span class="tag amber">Python</span><span class="tag">Gemini</span><span class="tag">LLM-as-Judge</span><span class="tag">Eval</span>
-            </div>
-          </div>
-          <div class="work-meta">2026</div>
-        </a>
+        </footer>
+    </main>
 
-        <a class="work" href="https://github.com/shubhambakre/omnimart-ratings-reviews" target="_blank" rel="noopener">
-          <div>
-            <div class="work-h">
-              <span class="work-name">omnimart-ratings-reviews
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </span>
-            </div>
-            <div class="work-desc">Hexagonal-architecture ratings & reviews service. Dual REST APIs, cursor-based pagination, integration tests, deployed docs.</div>
-            <div class="tags">
-              <span class="tag amber">Go</span><span class="tag">Hexagonal</span><span class="tag">Postgres</span><span class="tag">REST</span>
-            </div>
-          </div>
-          <div class="work-meta">2026</div>
-        </a>
-
-      </div>
-    </section>
-
-    <section id="now">
-      <div class="eyebrow">04 · Now</div>
-      <div class="now-card">
-        <div class="now-row">
-          <div class="now-key">Building</div>
-          <div class="now-val">An AI-native review-quality platform — event-driven Go services, single-table DynamoDB, designed for high availability from day one.</div>
-        </div>
-        <div class="now-row">
-          <div class="now-key">Studying</div>
-          <div class="now-val">Inference-cost optimisation, agentic eval, retrieval over structured + unstructured corpora.</div>
-        </div>
-        <div class="now-row">
-          <div class="now-key">Reading</div>
-          <div class="now-val">Designing Data-Intensive Applications · The Anthropic ToS · Go standard project layout debates.</div>
-        </div>
-        <div class="now-row">
-          <div class="now-key">Stack</div>
-          <div class="now-val mono" style="font-size:13px;">Go · Vertex AI · BigQuery · Spark · LangChain · DynamoDB · GCP · AWS</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="connect">
-      <div class="eyebrow">05 · Connect</div>
-      <h2 class="connect-h">If you're building <em>what comes next</em> — let's talk.</h2>
-      <p class="connect-p">
-        Most interesting to me: founding-team conversations, AI-native infrastructure, LLM platforms, agentic systems.
-        I respond to every thoughtful message.
-      </p>
-      <div class="connect-actions">
-        <a href="mailto:shubhambakre@gmail.com" class="btn btn-p">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          shubhambakre@gmail.com
-        </a>
-        <a href="assets/resume.pdf" download class="btn btn-s">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Resume
-        </a>
-      </div>
-
-      <footer>
-        <div>© 2026 · Built with HTML, CSS, JS · One file · No frameworks</div>
-        <div><a href="https://github.com/shubhambakre/shubhambakre.github.io" target="_blank" rel="noopener">View source</a></div>
-      </footer>
-    </section>
-
-  </main>
-</div>
-
-<!-- ─── ⌘K Command Palette ─── -->
-<div class="palette" id="palette" aria-hidden="true">
-  <div class="pal-box" role="dialog" aria-modal="true">
-    <div class="pal-input-wrap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input class="pal-input" id="palInput" type="text" placeholder="Type to search — sections, projects, actions…" />
-      <span class="pal-esc">ESC</span>
-    </div>
-    <div class="pal-list" id="palList"></div>
-  </div>
-</div>
-
-<script>
-// ════════════════════════════════════════════════════
-//  Streaming hero subtitle
-// ════════════════════════════════════════════════════
-(() => {
-  const target = document.getElementById('stream');
-  const text =
-    "> currently architecting an event-driven review-quality platform.\n" +
-    "> Go microservices · single-table DynamoDB · LLM scoring at the edge.\n" +
-    "> open to founding-team conversations.";
-  let i = 0;
-  const cur = '<span class="cur"></span>';
-  target.innerHTML = cur;
-  const tick = () => {
-    if (i >= text.length) { target.innerHTML = text.slice(0, i).replace(/\n/g, '<br>') + '<span class="cur done"></span>'; return; }
-    target.innerHTML = text.slice(0, i).replace(/\n/g, '<br>') + cur;
-    i += 1;
-    const delay = text[i-1] === '\n' ? 200 : text[i-1] === '.' ? 80 : 22 + Math.random() * 14;
-    setTimeout(tick, delay);
-  };
-  setTimeout(tick, 400);
-})();
-
-// ════════════════════════════════════════════════════
-//  Scroll-spy nav
-// ════════════════════════════════════════════════════
-(() => {
-  const links = document.querySelectorAll('nav.toc a');
-  const ids   = [...links].map(a => a.getAttribute('href').slice(1));
-  const setActive = (id) => {
-    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
-  };
-  const io = new IntersectionObserver((entries) => {
-    const visible = entries.filter(e => e.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (visible) setActive(visible.target.id);
-  }, { rootMargin:'-30% 0px -55% 0px', threshold:[0, 0.25, 0.5, 0.75, 1] });
-  ids.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) io.observe(el);
-  });
-})();
-
-// ════════════════════════════════════════════════════
-//  ⌘K Command palette
-// ════════════════════════════════════════════════════
-(() => {
-  const palette = document.getElementById('palette');
-  const input   = document.getElementById('palInput');
-  const list    = document.getElementById('palList');
-  const mobile  = document.getElementById('mobileCmd');
-
-  const ITEMS = [
-    // Navigation
-    { kind:'nav', label:'Hero',         hint:'top',       action: () => goto('#hero') },
-    { kind:'nav', label:'About',        hint:'01',        action: () => goto('#about') },
-    { kind:'nav', label:'Experience',   hint:'02',        action: () => goto('#experience') },
-    { kind:'nav', label:'Selected work', hint:'03',       action: () => goto('#work') },
-    { kind:'nav', label:'Now',          hint:'04',        action: () => goto('#now') },
-    { kind:'nav', label:'Connect',      hint:'05',        action: () => goto('#connect') },
-    { kind:'nav', label:'Lab — diagrams · demo · essay', hint:'↗', action: () => location.href = '/lab.html' },
-    // Projects
-    { kind:'proj', label:'go-llm-gateway',          hint:'Go',     action: () => open('https://github.com/shubhambakre/go-llm-gateway') },
-    { kind:'proj', label:'vertex-ai-rag-pipeline',  hint:'Python', action: () => open('https://github.com/shubhambakre/vertex-ai-rag-pipeline') },
-    { kind:'proj', label:'llm-eval-harness',        hint:'Python', action: () => open('https://github.com/shubhambakre/llm-eval-harness') },
-    { kind:'proj', label:'omnimart-ratings-reviews',hint:'Go',     action: () => open('https://github.com/shubhambakre/omnimart-ratings-reviews') },
-    // Actions
-    { kind:'act', label:'Email Shubham',     hint:'mailto',    action: () => location.href = 'mailto:shubhambakre@gmail.com' },
-    { kind:'act', label:'Download resume',   hint:'pdf',       action: () => { const a=document.createElement('a'); a.href='assets/resume.pdf'; a.download='shubham-bakre-resume.pdf'; a.click(); } },
-    { kind:'act', label:'Copy email',        hint:'clipboard', action: () => { navigator.clipboard.writeText('shubhambakre@gmail.com'); flash('Copied'); } },
-    { kind:'act', label:'Open GitHub',       hint:'↗',         action: () => open('https://github.com/shubhambakre') },
-    { kind:'act', label:'Open LinkedIn',     hint:'↗',         action: () => open('https://linkedin.com/in/shubhambakre') },
-  ];
-
-  function open(url) { window.open(url, '_blank', 'noopener'); }
-  function goto(hash) { location.hash = hash; }
-
-  function flash(msg) {
-    const f = document.createElement('div');
-    f.textContent = msg;
-    f.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#141416;border:1px solid rgba(255,255,255,.12);color:#ededeb;padding:9px 18px;border-radius:8px;font:500 12px Inter;letter-spacing:.04em;z-index:300;';
-    document.body.appendChild(f);
-    setTimeout(() => f.remove(), 1400);
-  }
-
-  // Fuzzy match — subsequence + token-prefix scoring
-  function score(q, label) {
-    if (!q) return 1;
-    const Q = q.toLowerCase(), L = label.toLowerCase();
-    if (L.includes(Q)) return 100 - L.indexOf(Q);
-    let qi = 0, s = 0;
-    for (let i = 0; i < L.length && qi < Q.length; i++) {
-      if (L[i] === Q[qi]) { s++; qi++; }
-    }
-    return qi === Q.length ? s : -1;
-  }
-
-  let filtered = [];
-  let sel = 0;
-
-  function render(q='') {
-    filtered = ITEMS
-      .map(it => ({ it, s: score(q, it.label) }))
-      .filter(x => x.s >= 0)
-      .sort((a, b) => b.s - a.s)
-      .map(x => x.it);
-
-    sel = 0;
-    if (filtered.length === 0) {
-      list.innerHTML = `<div class="pal-empty">No matches for "${q}". Try <em>about</em>, <em>email</em>, <em>resume</em>.</div>`;
-      return;
-    }
-
-    const groups = { nav:'Navigate', proj:'Projects', act:'Actions' };
-    let html = ''; let lastKind = null;
-    filtered.forEach((it, i) => {
-      if (it.kind !== lastKind) {
-        html += `<div class="pal-section">${groups[it.kind]}</div>`;
-        lastKind = it.kind;
-      }
-      const icon = it.kind === 'nav'  ? '↳'
-                 : it.kind === 'proj' ? '◆'
-                 : '⌁';
-      html += `<div class="pal-item ${i === sel ? 'sel' : ''}" data-i="${i}">
-        <span class="ico">${icon}</span>
-        <span class="ttl">${it.label}</span>
-        <span class="hint">${it.hint}</span>
-      </div>`;
-    });
-    list.innerHTML = html;
-  }
-
-  function highlight() {
-    [...list.querySelectorAll('.pal-item')].forEach((el, i) => el.classList.toggle('sel', i === sel));
-    const el = list.querySelector('.pal-item.sel');
-    if (el) el.scrollIntoView({ block:'nearest' });
-  }
-
-  function openPalette() {
-    palette.classList.add('open');
-    palette.setAttribute('aria-hidden', 'false');
-    input.value = '';
-    render('');
-    setTimeout(() => input.focus(), 30);
-  }
-  function closePalette() {
-    palette.classList.remove('open');
-    palette.setAttribute('aria-hidden', 'true');
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.classList.contains('open') ? closePalette() : openPalette(); return; }
-    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA' && !palette.classList.contains('open')) {
-      e.preventDefault(); openPalette(); return;
-    }
-    if (!palette.classList.contains('open')) return;
-    if (e.key === 'Escape') { closePalette(); return; }
-    if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, filtered.length - 1); highlight(); }
-    if (e.key === 'ArrowUp')   { e.preventDefault(); sel = Math.max(sel - 1, 0); highlight(); }
-    if (e.key === 'Enter')     {
-      e.preventDefault();
-      const it = filtered[sel]; if (it) { it.action(); closePalette(); }
-    }
-  });
-
-  input.addEventListener('input', () => render(input.value));
-
-  list.addEventListener('click', (e) => {
-    const row = e.target.closest('.pal-item');
-    if (!row) return;
-    const i = +row.dataset.i;
-    const it = filtered[i];
-    if (it) { it.action(); closePalette(); }
-  });
-
-  palette.addEventListener('click', (e) => { if (e.target === palette) closePalette(); });
-  mobile.addEventListener('click', openPalette);
-})();
-</script>
-
+    <script src="script.js"></script>
 </body>
 </html>
