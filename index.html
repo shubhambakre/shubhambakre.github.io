@@ -3,8 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Shubham Bakre - AI & Software Engineer Portfolio.">
-    <title>Shubham Bakre | AI & Software Engineer</title>
+    <meta name="description" content="Shubham Bakre — Software Engineer 3 at Walmart Labs. AI/LLM integrations, distributed backends, and data platforms processing 550M+ SKUs.">
+    <meta name="author" content="Shubham Bakre">
+    <title>Shubham Bakre | AI &amp; Software Engineer</title>
+    <link rel="canonical" href="https://shubhambakre.com/">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://shubhambakre.com/">
+    <meta property="og:title" content="Shubham Bakre | AI &amp; Software Engineer">
+    <meta property="og:description" content="Software Engineer 3 at Walmart Labs. AI/LLM integrations, distributed backends, and data platforms processing hundreds of millions of events.">
+    <meta property="og:image" content="https://shubhambakre.com/assets/og-share.png">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Shubham Bakre | AI &amp; Software Engineer">
+    <meta name="twitter:description" content="Software Engineer 3 at Walmart Labs. AI/LLM integrations, distributed backends, and data platforms.">
+    <meta name="twitter:image" content="https://shubhambakre.com/assets/og-share.png">
+
     <!-- Fonts: Inter, Outfit, Fira Code -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,10 +36,11 @@
     <nav class="glass-nav">
         <div class="nav-brand">SB.</div>
         <div class="nav-links">
+            <a href="#projects">Projects</a>
             <a href="#experience">Experience</a>
             <a href="#skills">Skills</a>
             <a href="lab.html">Lab</a>
-            <a href="https://github.com/shubhambakre" target="_blank">GitHub</a>
+            <a href="https://github.com/shubhambakre" target="_blank" rel="noopener">GitHub</a>
         </div>
     </nav>
 
@@ -111,6 +129,102 @@
                         </ul>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section-padding">
+            <h2 class="section-heading">Featured Projects</h2>
+            <p class="section-subheading">Production-minded systems for building, serving, and evaluating LLM applications — plus the backends that carry them.</p>
+            <div class="project-grid">
+
+                <a href="https://github.com/shubhambakre/go-llm-gateway" target="_blank" rel="noopener" class="project-card glass-panel glow-effect fade-in-scroll">
+                    <div class="project-head">
+                        <span class="project-icon">🛰️</span>
+                        <span class="project-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <h3>go-llm-gateway</h3>
+                    <p class="project-desc">Production API gateway for LLM traffic — rate limiting, cost tracking, and automatic model failover. Zero third-party dependencies.</p>
+                    <div class="pill-container">
+                        <span class="pill">Go</span>
+                        <span class="pill">Stdlib only</span>
+                        <span class="pill">Gateway</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/shubhambakre/vertex-ai-rag-pipeline" target="_blank" rel="noopener" class="project-card glass-panel glow-effect fade-in-scroll">
+                    <div class="project-head">
+                        <span class="project-icon">🔎</span>
+                        <span class="project-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <h3>vertex-ai-rag-pipeline</h3>
+                    <p class="project-desc">End-to-end RAG: Vertex AI text-embedding-004 for embeddings, BigQuery Vector Search for retrieval, and Gemini 1.5 Pro for grounded generation.</p>
+                    <div class="pill-container">
+                        <span class="pill">Python</span>
+                        <span class="pill">Vertex AI</span>
+                        <span class="pill">BigQuery</span>
+                        <span class="pill">RAG</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/shubhambakre/llm-eval-harness" target="_blank" rel="noopener" class="project-card glass-panel glow-effect fade-in-scroll">
+                    <div class="project-head">
+                        <span class="project-icon">🧪</span>
+                        <span class="project-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <h3>llm-eval-harness</h3>
+                    <p class="project-desc">Evaluation framework for LLM outputs — faithfulness scoring, correctness checks, LLM-as-judge, and a batch runner to keep quality in the loop.</p>
+                    <div class="pill-container">
+                        <span class="pill">Python</span>
+                        <span class="pill">Evals</span>
+                        <span class="pill">LLM-as-judge</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/shubhambakre/omnimart-review-agent" target="_blank" rel="noopener" class="project-card glass-panel glow-effect fade-in-scroll">
+                    <div class="project-head">
+                        <span class="project-icon">🤖</span>
+                        <span class="project-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <h3>omnimart-review-agent</h3>
+                    <p class="project-desc">Agentic application composing the gateway, RAG pipeline, and eval harness — demonstrating agent loops, tool use, model routing across Claude tiers, and eval-in-the-loop.</p>
+                    <div class="pill-container">
+                        <span class="pill">Agents</span>
+                        <span class="pill">Tool use</span>
+                        <span class="pill">Model routing</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/shubhambakre/omnimart-ratings-reviews" target="_blank" rel="noopener" class="project-card glass-panel glow-effect fade-in-scroll">
+                    <div class="project-head">
+                        <span class="project-icon">🏗️</span>
+                        <span class="project-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <h3>omnimart-ratings-reviews</h3>
+                    <p class="project-desc">Enterprise-grade Ratings &amp; Reviews service in Go — hexagonal architecture, idempotent writes, cursor pagination, and split site-facing / internal APIs.</p>
+                    <div class="pill-container">
+                        <span class="pill">Go</span>
+                        <span class="pill">Hexagonal</span>
+                        <span class="pill">REST</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/shubhambakre/bq-genai-poc" target="_blank" rel="noopener" class="project-card glass-panel glow-effect fade-in-scroll">
+                    <div class="project-head">
+                        <span class="project-icon">💬</span>
+                        <span class="project-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <h3>bq-genai-poc</h3>
+                    <p class="project-desc">Natural-language-to-SQL chatbot — Gemini Pro + LangChain turn plain-English questions into optimized BigQuery SQL. POC of the production system built at Walmart Labs.</p>
+                    <div class="pill-container">
+                        <span class="pill">Gemini</span>
+                        <span class="pill">LangChain</span>
+                        <span class="pill">NL2SQL</span>
+                    </div>
+                </a>
+
+            </div>
+            <div class="projects-cta">
+                <a href="https://github.com/shubhambakre?tab=repositories" target="_blank" rel="noopener" class="btn secondary-btn glass-panel">View all on GitHub →</a>
             </div>
         </section>
 

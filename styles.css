@@ -468,6 +468,76 @@ a:hover {
 }
 
 /* ==========================================================================
+   Featured Projects
+   ========================================================================== */
+.section-subheading {
+    text-align: center;
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin: -2rem auto 3rem;
+    font-size: 1.05rem;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.project-card {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-primary);
+    height: 100%;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.35);
+}
+
+.project-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.project-icon {
+    font-size: 2rem;
+}
+
+.project-arrow {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    transition: transform var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+.project-card:hover .project-arrow {
+    color: var(--accent-primary);
+    transform: translate(3px, -3px);
+}
+
+.project-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+}
+
+.project-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    flex-grow: 1;
+}
+
+.projects-cta {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+/* ==========================================================================
    Scroll-Driven Animations (Modern CSS)
    ========================================================================== */
 @supports (animation-timeline: view()) {
@@ -553,9 +623,13 @@ footer {
     .bento-grid {
         grid-template-columns: 1fr 1fr;
     }
-    
+
     .bento-box.span-vertical {
         grid-row: span 1;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr 1fr;
     }
 }
 
@@ -587,6 +661,14 @@ footer {
 
     .bento-box.span-2 {
         grid-column: span 1;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-subheading {
+        margin-top: -1rem;
     }
 
     .footer-content {
