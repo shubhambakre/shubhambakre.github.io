@@ -1,28 +1,28 @@
 /* ==========================================================================
    CSS Variables & Theme
    ========================================================================== */
-   :root {
-    /* Color Palette - Dark Tech Theme */
-    --bg-color: #050505;
-    --bg-secondary: #0a0a0a;
-    --text-primary: #f3f4f6;
-    --text-secondary: #9ca3af;
-    --accent-primary: #3b82f6; /* Electric Blue */
-    --accent-secondary: #8b5cf6; /* Vibrant Purple */
-    --accent-gradient: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-    
-    /* Glassmorphism Variables */
-    --glass-bg: rgba(255, 255, 255, 0.03);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    --glass-blur: blur(16px);
-    
-    /* Layout & Spacing */
-    --nav-height: 80px;
-    --container-width: 1200px;
-    --border-radius: 16px;
-    --transition-speed: 0.3s;
-}
+    :root {
+     /* Color Palette - Light Tech Theme */
+     --bg-color: #fafafb;
+     --bg-secondary: #ffffff;
+     --text-primary: #0f172a;
+     --text-secondary: #475569;
+     --accent-primary: #4f46e5; /* Indigo */
+     --accent-secondary: #9333ea; /* Purple */
+     --accent-gradient: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+     
+     /* Glassmorphism Variables */
+     --glass-bg: rgba(255, 255, 255, 0.6);
+     --glass-border: rgba(15, 23, 42, 0.08);
+     --glass-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.06);
+     --glass-blur: blur(20px);
+     
+     /* Layout & Spacing */
+     --nav-height: 80px;
+     --container-width: 1200px;
+     --border-radius: 16px;
+     --transition-speed: 0.3s;
+ }
 
 /* ==========================================================================
    Reset & Base Styles
@@ -213,7 +213,7 @@ a:hover {
     justify-content: space-between;
     align-items: center;
     padding: 0 5%;
-    background: rgba(5, 5, 5, 0.7);
+    background: rgba(250, 250, 251, 0.8);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--glass-border);
@@ -746,7 +746,7 @@ footer {
 }
 
 .metric-box {
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(15, 23, 42, 0.04);
     border: 1px solid var(--glass-border);
     padding: 1rem;
     border-radius: 8px;
@@ -923,12 +923,12 @@ footer {
 
 .step-visual {
     padding: 10px 14px;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(15, 23, 42, 0.03);
     border: 1px solid var(--glass-border);
     border-radius: 6px;
     font-family: 'Fira Code', monospace;
     font-size: 0.8rem;
-    color: #a8b2d1;
+    color: var(--text-secondary);
     min-height: 36px;
     display: flex;
     align-items: center;
