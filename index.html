@@ -25,7 +25,7 @@
     <!-- Fonts: Inter, Outfit, Fira Code -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -33,380 +33,418 @@
         <canvas id="particle-canvas"></canvas>
     </div>
     
-    <nav class="glass-nav">
-        <div class="nav-brand">SB.</div>
+    <nav class="rh-nav">
+        <div class="nav-left">
+            <div class="nav-brand">SB.</div>
+            <div class="nav-search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search assets, history, skills..." readonly>
+            </div>
+        </div>
         <div class="nav-links">
-            <a href="#projects">Projects</a>
+            <a href="#chart-section">Stock</a>
+            <a href="#holdings">Holdings</a>
             <a href="#sandbox">Sandbox</a>
-            <a href="#experience">Experience</a>
-            <a href="#skills">Skills</a>
-            <a href="lab.html">Lab</a>
-            <a href="https://github.com/shubhambakre" target="_blank" rel="noopener">GitHub</a>
+            <a href="#history">Transactions</a>
+            <a href="#about">About</a>
+            <a href="https://github.com/shubhambakre" target="_blank" rel="noopener" class="nav-git-btn">GitHub</a>
         </div>
     </nav>
 
-    <main>
-        <header class="hero section-padding" id="hero">
-            <div class="hero-content">
-                <div class="glow-pill">
-                    <span class="pulse-dot"></span> Open to new opportunities
-                </div>
-                <h1 class="hero-title">
-                    Hi, I'm <span class="gradient-text">Shubham</span>.<br>
-                    I build intelligent platforms.
-                </h1>
-                <p class="hero-subtitle">
-                    Senior Software Engineer @ Walmart Labs. Specializing in AI/LLM integrations, distributed backends, and data platforms processing hundreds of millions of events.
-                </p>
-                <div class="hero-actions">
-                    <a href="#experience" class="btn primary-btn">View My Work</a>
-                    <a href="mailto:shubhambakre@gmail.com" class="btn secondary-btn glass-panel">Get In Touch</a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                 <div class="terminal-mockup glass-panel glow-effect">
-                     <div class="terminal-header">
-                         <span class="dot red"></span>
-                         <span class="dot yellow"></span>
-                         <span class="dot green"></span>
-                         <div class="terminal-title">vertex-ai-agent ~ bash</div>
-                     </div>
-                     <div class="terminal-body" id="terminal-typing">
-                         <!-- Typed via JS -->
-                     </div>
-                 </div>
-            </div>
-        </header>
-
-        <section id="experience" class="section-padding">
-            <h2 class="section-heading">Career Journey</h2>
-            <div class="timeline">
-                
-                <div class="timeline-item glass-panel glow-effect fade-in-scroll">
-                    <div class="timeline-date">Feb 2026 - Present</div>
-                    <div class="timeline-content">
-                        <h3>Senior Software Engineer</h3>
-                        <h4>Walmart Labs, CA (E-Commerce)</h4>
-                        <ul>
-                            <li><strong>Replenishment & AI Integration:</strong> Lead scale optimizations and logic designs for inventory forecasting modules processing 550M+ SKUs.</li>
-                            <li><strong>GenAI Platform Infrastructure:</strong> Engineered multi-tier LLM routing pipelines and evaluation harnesses using Vertex AI.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item glass-panel glow-effect fade-in-scroll">
-                    <div class="timeline-date">Feb 2023 - Feb 2026</div>
-                    <div class="timeline-content">
-                        <h3>Software Engineer 3</h3>
-                        <h4>Walmart Labs, CA (E-Commerce)</h4>
-                        <ul>
-                            <li><strong>Database LLM Chatbot Integration:</strong> Developed a natural language database chatbot using Google Vertex AI and MSSQL, transforming user queries into optimized BigQuery SQL dynamically.</li>
-                            <li><strong>Advanced API Development:</strong> Conducted in-depth analysis and built scalable API-driven microservices using Java Spring Boot, Apache Spark, Airflow, and GCP.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item glass-panel glow-effect fade-in-scroll">
-                    <div class="timeline-date">June 2022 - Feb 2023</div>
-                    <div class="timeline-content">
-                        <h3>Software Engineer 2 - Big Data</h3>
-                        <h4>Choice Hotels, AZ (Hospitality)</h4>
-                        <ul>
-                            <li><strong>Data Analytics Platform Enhancement:</strong> Optimized live data streams and analytics using AWS (Airflow, EC2, EMR, Athena).</li>
-                            <li>Automated legacy system upgrades for extreme reliability and high-availability.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item glass-panel glow-effect fade-in-scroll">
-                    <div class="timeline-date">Feb 2020 - June 2022</div>
-                    <div class="timeline-content">
-                        <h3>Software Engineer</h3>
-                        <h4>Early Warning, AZ (Fintech / Zelle)</h4>
-                        <ul>
-                            <li><strong>Backend Enhancement:</strong> Enhanced the Zelle Payment App backend with Java Spring Boot, Docker, and REST APIs to securely process high-value transactions.</li>
-                            <li><strong>Cloud & AI Integration:</strong> Supported AWS cloud upgrades and implemented a streamlined notification service enabling AI-driven features.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item glass-panel glow-effect fade-in-scroll">
-                    <div class="timeline-date">2018 - 2020</div>
-                    <div class="timeline-content">
-                        <h3>M.S. in Computer Science</h3>
-                        <h4>Arizona State University</h4>
-                        <ul>
-                            <li>Specialization in Data Mining and Distributed Database Systems.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="section-padding">
-            <h2 class="section-heading">Featured Projects</h2>
-            <p class="section-subheading">Production-minded systems for building, serving, and evaluating LLM applications — plus the backends that carry them.</p>
-            <div class="project-grid">
-
-                <a href="https://github.com/shubhambakre/go-llm-gateway" target="_blank" rel="noopener" class="project-card glass-panel glow-effect fade-in-scroll">
-                    <div class="project-head">
-                        <span class="project-icon">🛰️</span>
-                        <span class="project-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <h3>go-llm-gateway</h3>
-                    <p class="project-desc">Production API gateway for LLM traffic — rate limiting, cost tracking, and automatic model failover. Zero third-party dependencies.</p>
-                    <div class="pill-container">
-                        <span class="pill">Go</span>
-                        <span class="pill">Stdlib only</span>
-                        <span class="pill">Gateway</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/shubhambakre/vertex-ai-rag-pipeline" target="_blank" rel="noopener" class="project-card glass-panel glow-effect fade-in-scroll">
-                    <div class="project-head">
-                        <span class="project-icon">🔎</span>
-                        <span class="project-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <h3>vertex-ai-rag-pipeline</h3>
-                    <p class="project-desc">End-to-end RAG: Vertex AI text-embedding-004 for embeddings, BigQuery Vector Search for retrieval, and Gemini 1.5 Pro for grounded generation.</p>
-                    <div class="pill-container">
-                        <span class="pill">Python</span>
-                        <span class="pill">Vertex AI</span>
-                        <span class="pill">BigQuery</span>
-                        <span class="pill">RAG</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/shubhambakre/llm-eval-harness" target="_blank" rel="noopener" class="project-card glass-panel glow-effect fade-in-scroll">
-                    <div class="project-head">
-                        <span class="project-icon">🧪</span>
-                        <span class="project-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <h3>llm-eval-harness</h3>
-                    <p class="project-desc">Evaluation framework for LLM outputs — faithfulness scoring, correctness checks, LLM-as-judge, and a batch runner to keep quality in the loop.</p>
-                    <div class="pill-container">
-                        <span class="pill">Python</span>
-                        <span class="pill">Evals</span>
-                        <span class="pill">LLM-as-judge</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/shubhambakre/omnimart-review-agent" target="_blank" rel="noopener" class="project-card glass-panel glow-effect fade-in-scroll">
-                    <div class="project-head">
-                        <span class="project-icon">🤖</span>
-                        <span class="project-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <h3>omnimart-review-agent</h3>
-                    <p class="project-desc">Agentic application composing the gateway, RAG pipeline, and eval harness — demonstrating agent loops, tool use, model routing across Claude tiers, and eval-in-the-loop.</p>
-                    <div class="pill-container">
-                        <span class="pill">Agents</span>
-                        <span class="pill">Tool use</span>
-                        <span class="pill">Model routing</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/shubhambakre/omnimart-ratings-reviews" target="_blank" rel="noopener" class="project-card glass-panel glow-effect fade-in-scroll">
-                    <div class="project-head">
-                        <span class="project-icon">🏗️</span>
-                        <span class="project-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <h3>omnimart-ratings-reviews</h3>
-                    <p class="project-desc">Enterprise-grade Ratings &amp; Reviews service in Go — hexagonal architecture, idempotent writes, cursor pagination, and split site-facing / internal APIs.</p>
-                    <div class="pill-container">
-                        <span class="pill">Go</span>
-                        <span class="pill">Hexagonal</span>
-                        <span class="pill">REST</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/shubhambakre/bq-genai-poc" target="_blank" rel="noopener" class="project-card glass-panel glow-effect fade-in-scroll">
-                    <div class="project-head">
-                        <span class="project-icon">💬</span>
-                        <span class="project-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <h3>bq-genai-poc</h3>
-                    <p class="project-desc">Natural-language-to-SQL chatbot — Gemini Pro + LangChain turn plain-English questions into optimized BigQuery SQL. POC of the production system built at Walmart Labs.</p>
-                    <div class="pill-container">
-                        <span class="pill">Gemini</span>
-                        <span class="pill">LangChain</span>
-                        <span class="pill">NL2SQL</span>
-                    </div>
-                </a>
-
-            </div>
-            <div class="projects-cta">
-                <a href="https://github.com/shubhambakre?tab=repositories" target="_blank" rel="noopener" class="btn secondary-btn glass-panel">View all on GitHub →</a>
-            </div>
-        </section>
-
-        <section id="sandbox" class="section-padding fade-in-scroll">
-            <h2 class="section-heading">Interactive Sandbox</h2>
-            <p class="section-subheading">Live, real-time interactive simulations of the production AI infrastructure projects built in my portfolio.</p>
+    <div class="dashboard-wrapper">
+        <div class="dashboard-grid">
             
-            <div class="sandbox-container">
-                <!-- Sandbox Tabs -->
-                <div class="sandbox-tabs">
-                    <button class="sandbox-tab-btn active" data-tab="gateway">🛰️ LLM API Gateway Console</button>
-                    <button class="sandbox-tab-btn" data-tab="rag">🔎 Multi-Stage RAG Simulator</button>
-                </div>
-
-                <!-- Tab Content: Gateway -->
-                <div class="sandbox-content active" id="tab-gateway">
-                    <div class="sandbox-card glass-panel">
-                        <div class="gateway-header">
-                            <div class="gateway-metrics">
-                                <div class="metric-box">
-                                    <div class="metric-val" id="gw-requests">14,240</div>
-                                    <div class="metric-lbl">Total Requests</div>
-                                </div>
-                                <div class="metric-box">
-                                    <div class="metric-val" id="gw-latency">96ms</div>
-                                    <div class="metric-lbl">Avg Latency</div>
-                                </div>
-                                <div class="metric-box">
-                                    <div class="metric-val" id="gw-savings">$42.84</div>
-                                    <div class="metric-lbl">Cost Saved</div>
-                                </div>
-                                <div class="metric-box">
-                                    <div class="metric-val status-green" id="gw-status">ONLINE</div>
-                                    <div class="metric-lbl">Gateway Status</div>
-                                </div>
-                            </div>
-                            <div class="gateway-actions">
-                                <button class="btn demo-btn" id="btn-spike-traffic">⚡ Simulate Traffic Spike</button>
-                                <button class="btn demo-btn warning" id="btn-outage">💥 Trigger Provider Outage</button>
-                            </div>
-                        </div>
-                        <div class="terminal-mockup">
-                            <div class="terminal-header">
-                                <span class="dot red"></span>
-                                <span class="dot yellow"></span>
-                                <span class="dot green"></span>
-                                <div class="terminal-title">go-llm-gateway ~ logging output</div>
-                            </div>
-                            <div class="terminal-body" id="gateway-terminal">
-                                <!-- Real-time logs streamed here -->
-                            </div>
+            <!-- MAIN PANEL -->
+            <main class="dashboard-main">
+                
+                <!-- Stock Chart Header -->
+                <section id="chart-section" class="rh-card chart-hero">
+                    <div class="stock-title-row">
+                        <div class="ticker-pill">SHUB</div>
+                        <h2 class="stock-name">Shubham Bakre</h2>
+                    </div>
+                    
+                    <div class="price-row">
+                        <h1 id="stock-price" class="stock-price">$320,000</h1>
+                        <div class="stock-change text-green">
+                            <span class="change-val" id="stock-change-val">+$65,000 (25.4%)</span>
+                            <span class="timeframe-label" id="stock-timeframe-label">All-Time</span>
                         </div>
                     </div>
-                </div>
-
-                <!-- Tab Content: RAG Stepper -->
-                <div class="sandbox-content" id="tab-rag">
-                    <div class="sandbox-card glass-panel RAG-container">
-                        <div class="rag-controls">
-                            <h3>Query the BigQuery Database:</h3>
-                            <div class="rag-query-btns">
-                                <button class="btn query-btn" data-query="SKU 5521A">🔍 "Lookup SKU 5521A status"</button>
-                                <button class="btn query-btn" data-query="policy">🔍 "What is choice hotels return policy?"</button>
-                                <button class="btn query-btn" data-query="rate limit">🔍 "How is cost-tracking optimized in gateway?"</button>
-                            </div>
+                    
+                    <!-- SVG Chart Container -->
+                    <div class="chart-container" id="interactive-chart-container">
+                        <svg id="chart-svg" viewBox="0 0 800 300" preserveAspectRatio="none">
+                            <!-- Fill Under the Line -->
+                            <path id="chart-path-fill" d="" fill="url(#chart-gradient)" opacity="0.06"></path>
+                            <!-- Main Line -->
+                            <path id="chart-path-line" d="" fill="none" stroke="#00c805" stroke-width="3"></path>
+                            <!-- Active Hover Cursor -->
+                            <line id="chart-cursor" x1="0" y1="0" x2="0" y2="300" stroke="#e4e4e7" stroke-width="1.5" stroke-dasharray="4" style="display: none;"></line>
+                            <!-- Active Hover Marker -->
+                            <circle id="chart-marker" r="6" fill="#00c805" stroke="#ffffff" stroke-width="2" style="display: none;"></circle>
+                            <!-- Gradients -->
+                            <defs>
+                                <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#00c805"></stop>
+                                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div id="chart-tooltip" class="chart-tooltip" style="display: none;">
+                            <div class="tooltip-date" id="tooltip-date">Feb 2026</div>
+                            <div class="tooltip-event" id="tooltip-event">Promoted to Senior Software Engineer!</div>
                         </div>
-                        <div class="rag-stepper">
-                            <div class="rag-step" id="rag-step-1">
-                                <div class="step-num">1</div>
-                                <div class="step-desc">
-                                    <h4>Vector Embeddings</h4>
-                                    <p>Hashing query into float representation</p>
-                                    <div class="step-visual vector-output" id="rag-vector-vis">Ready</div>
-                                </div>
-                            </div>
-                            <div class="rag-step" id="rag-step-2">
-                                <div class="step-num">2</div>
-                                <div class="step-desc">
-                                    <h4>BigQuery Vector Search</h4>
-                                    <p>Cosine similarity matching on retrieved blocks</p>
-                                    <div class="step-visual doc-output" id="rag-doc-vis">Ready</div>
-                                </div>
-                            </div>
-                            <div class="rag-step" id="rag-step-3">
-                                <div class="step-num">3</div>
-                                <div class="step-desc">
-                                    <h4>Faithfulness Check (LLM-as-judge)</h4>
-                                    <p>Analyzing grounding vs. source material</p>
-                                    <div class="step-visual gauge-output">
-                                        <div class="gauge-bar-bg"><div class="gauge-bar" id="rag-gauge-val" style="width:0%"></div></div>
-                                        <span id="rag-gauge-text">0%</span>
+                    </div>
+                    
+                    <div class="chart-timeframes">
+                        <button class="tf-btn" data-tf="1D">1D</button>
+                        <button class="tf-btn" data-tf="1W">1W</button>
+                        <button class="tf-btn" data-tf="1M">1M</button>
+                        <button class="tf-btn" data-tf="3Y">3Y</button>
+                        <button class="tf-btn active" data-tf="ALL">ALL</button>
+                    </div>
+                </section>
+                
+                <!-- Key Holdings (Projects) -->
+                <section id="holdings" class="rh-card">
+                    <h3 class="card-heading">Key Holdings <span class="card-sub">Featured Projects</span></h3>
+                    <div class="table-container">
+                        <table class="holdings-table">
+                            <thead>
+                                <tr>
+                                    <th>Asset Ticker</th>
+                                    <th>Project Name</th>
+                                    <th class="text-right">Allocation</th>
+                                    <th class="text-right">Status / Impact</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr onclick="window.open('https://github.com/shubhambakre/go-llm-gateway', '_blank')">
+                                    <td>
+                                        <div class="symbol-col">
+                                            <span class="ticker-sym">GW-LLM</span>
+                                            <span class="ticker-desc">API Gateway</span>
+                                        </div>
+                                    </td>
+                                    <td>go-llm-gateway</td>
+                                    <td class="text-right"><strong>30.0%</strong></td>
+                                    <td class="text-right text-green"><strong>+18.4% (Live)</strong></td>
+                                </tr>
+                                <tr onclick="window.open('https://github.com/shubhambakre/vertex-ai-rag-pipeline', '_blank')">
+                                    <td>
+                                        <div class="symbol-col">
+                                            <span class="ticker-sym">RAG-VEC</span>
+                                            <span class="ticker-desc">RAG pipeline</span>
+                                        </div>
+                                    </td>
+                                    <td>vertex-ai-rag-pipeline</td>
+                                    <td class="text-right"><strong>25.0%</strong></td>
+                                    <td class="text-right text-green"><strong>+22.1% (Optimized)</strong></td>
+                                </tr>
+                                <tr onclick="window.open('https://github.com/shubhambakre/omnimart-ratings-reviews', '_blank')">
+                                    <td>
+                                        <div class="symbol-col">
+                                            <span class="ticker-sym">OMNI-GO</span>
+                                            <span class="ticker-desc">Go backend</span>
+                                        </div>
+                                    </td>
+                                    <td>omnimart-ratings-reviews</td>
+                                    <td class="text-right"><strong>20.0%</strong></td>
+                                    <td class="text-right text-green"><strong>+12.8% (Stable)</strong></td>
+                                </tr>
+                                <tr onclick="window.open('https://github.com/shubhambakre/llm-eval-harness', '_blank')">
+                                    <td>
+                                        <div class="symbol-col">
+                                            <span class="ticker-sym">EVAL-HRN</span>
+                                            <span class="ticker-desc">Benchmarking</span>
+                                        </div>
+                                    </td>
+                                    <td>llm-eval-harness</td>
+                                    <td class="text-right"><strong>15.0%</strong></td>
+                                    <td class="text-right text-green"><strong>+9.6% (Verified)</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Interactive Sandbox -->
+                <section id="sandbox" class="rh-card">
+                    <div class="sandbox-header-row">
+                        <h3 class="card-heading">Interactive Test Lab <span class="card-sub">Live Simulators</span></h3>
+                        <div class="sandbox-tabs">
+                            <button class="sandbox-tab-btn active" data-tab="gateway">🛰️ LLM API Gateway Console</button>
+                            <button class="sandbox-tab-btn" data-tab="rag">🔎 Multi-Stage RAG Simulator</button>
+                        </div>
+                    </div>
+                    
+                    <!-- TAB 1: LLM Gateway -->
+                    <div class="sandbox-content active" id="tab-gateway">
+                        <div class="gateway-container">
+                            <div class="gateway-header">
+                                <div class="gateway-metrics">
+                                    <div class="metric-box">
+                                        <div class="metric-val" id="gw-requests">14,240</div>
+                                        <div class="metric-lbl">Total Requests</div>
+                                    </div>
+                                    <div class="metric-box">
+                                        <div class="metric-val" id="gw-latency">96ms</div>
+                                        <div class="metric-lbl">Avg Latency</div>
+                                    </div>
+                                    <div class="metric-box">
+                                        <div class="metric-val" id="gw-savings">$42.84</div>
+                                        <div class="metric-lbl">Cache Savings</div>
+                                    </div>
+                                    <div class="metric-box">
+                                        <div class="metric-val status-green" id="gw-status">ONLINE</div>
+                                        <div class="metric-lbl">Gateway Status</div>
                                     </div>
                                 </div>
+                                <div class="gateway-controls">
+                                    <button class="btn ctrl-btn" id="btn-spike-traffic">⚡ Simulate Traffic Spike</button>
+                                    <button class="btn ctrl-btn" id="btn-outage">💥 Trigger Provider Outage</button>
+                                </div>
                             </div>
-                            <div class="rag-step" id="rag-step-4">
-                                <div class="step-num">4</div>
-                                <div class="step-desc">
-                                    <h4>Grounded Response Synthesis</h4>
-                                    <p>Gemini output grounded to retrieved sources</p>
+                            
+                            <div class="terminal-body" id="gateway-terminal">
+                                <!-- Streamed via JS -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- TAB 2: RAG Simulator -->
+                    <div class="sandbox-content" id="tab-rag">
+                        <div class="rag-container">
+                            <div class="rag-queries">
+                                <span class="query-lbl">Select Mock Query:</span>
+                                <button class="btn query-btn" data-query="SKU 5521A">"Lookup SKU 5521A status"</button>
+                                <button class="btn query-btn" data-query="policy">"What is choice hotels cancellation policy?"</button>
+                                <button class="btn query-btn" data-query="rate limit">"Explain gateway rate-limiting design"</button>
+                            </div>
+                            
+                            <div class="rag-stepper">
+                                <!-- Step 1 -->
+                                <div class="rag-step" id="rag-step-1">
+                                    <div class="step-header">
+                                        <div class="step-num">1</div>
+                                        <div class="step-title">Generate Query Embeddings</div>
+                                    </div>
+                                    <div class="step-visual vector-output" id="rag-vector-vis">Ready</div>
+                                </div>
+                                
+                                <!-- Step 2 -->
+                                <div class="rag-step" id="rag-step-2">
+                                    <div class="step-header">
+                                        <div class="step-num">2</div>
+                                        <div class="step-title">Vector DB Match (BigQuery)</div>
+                                    </div>
+                                    <div class="step-visual doc-output" id="rag-doc-vis">Ready</div>
+                                </div>
+                                
+                                <!-- Step 3 -->
+                                <div class="rag-step" id="rag-step-3">
+                                    <div class="step-header">
+                                        <div class="step-num">3</div>
+                                        <div class="step-title">Faithfulness & Grounding Check (LLM-as-a-Judge)</div>
+                                    </div>
+                                    <div class="gauge-container">
+                                        <div class="gauge-bar">
+                                            <div class="gauge-fill" id="rag-gauge-val" style="width: 0%"></div>
+                                        </div>
+                                        <span class="gauge-lbl" id="rag-gauge-text">0% Grounded</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Step 4 -->
+                                <div class="rag-step" id="rag-step-4">
+                                    <div class="step-header">
+                                        <div class="step-num">4</div>
+                                        <div class="step-title">Grounded Synthesis output</div>
+                                    </div>
                                     <div class="step-visual synthesis-output" id="rag-synthesis-vis">Ready</div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="section-padding">
-            <h2 class="section-heading">Technical Arsenal</h2>
-            <div class="bento-grid fade-in-scroll">
+                </section>
                 
-                <div class="bento-box glass-panel glow-effect span-2">
-                    <div class="bento-icon">🧠</div>
-                    <h3>AI & Machine Learning</h3>
-                    <p class="bento-desc">LLM Technologies, Prompt Engineering, Model Fine-tuning, Agent Architectures, Vector Databases, Knowledge Graphs, TensorFlow, PyTorch, Scikit-learn.</p>
-                </div>
+                <!-- Transaction History (Experience Timeline) -->
+                <section id="history" class="rh-card">
+                    <h3 class="card-heading">Transaction History <span class="card-sub">Career journey timeline</span></h3>
+                    <div class="transaction-list">
+                        
+                        <div class="transaction-item">
+                            <div class="tx-header-row">
+                                <span class="tx-badge buy">BUY</span>
+                                <span class="tx-title">Senior Software Engineer at Walmart Labs</span>
+                                <span class="tx-date">Feb 2026</span>
+                            </div>
+                            <div class="tx-details">
+                                <p><strong>Fulfillment Cost:</strong> 1.0 FTE | <strong>Routing:</strong> Sunnyvale, CA (Hybrid)</p>
+                                <ul>
+                                    <li>Scale optimizations and logic design for replenishment forecasting modules handling 550M+ items.</li>
+                                    <li>Leading next-gen GenAI evaluations, routing proxies, and Vertex AI multi-model workflows.</li>
+                                </ul>
+                            </div>
+                        </div>
 
-                <div class="bento-box glass-panel glow-effect">
-                    <div class="bento-icon">💻</div>
-                    <h3>Languages</h3>
-                    <div class="pill-container">
-                        <span class="pill">Python</span>
-                        <span class="pill">Java</span>
-                        <span class="pill">C++</span>
-                        <span class="pill">SQL</span>
-                        <span class="pill">Scala</span>
+                        <div class="transaction-item">
+                            <div class="tx-header-row">
+                                <span class="tx-badge buy">BUY</span>
+                                <span class="tx-title">Software Engineer 3 at Walmart Labs</span>
+                                <span class="tx-date">Feb 2023</span>
+                            </div>
+                            <div class="tx-details">
+                                <p><strong>Fulfillment Cost:</strong> 1.0 FTE | <strong>Routing:</strong> Sunnyvale, CA</p>
+                                <ul>
+                                    <li>Architected a real-time conversational search chatbot mapped dynamically to BigQuery schema catalogs.</li>
+                                    <li>Engineered distributed Spring Boot API endpoints and Spark analytics jobs for replenishment data streams.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="transaction-item">
+                            <div class="tx-header-row">
+                                <span class="tx-badge buy">BUY</span>
+                                <span class="tx-title">Software Engineer 2 (Big Data) at Choice Hotels</span>
+                                <span class="tx-date">Jun 2022</span>
+                            </div>
+                            <div class="tx-details">
+                                <p><strong>Fulfillment Cost:</strong> 1.0 FTE | <strong>Routing:</strong> Phoenix, AZ</p>
+                                <ul>
+                                    <li>Optimized big data ingestion streaming layers in AWS utilizing EC2, EMR, Athena, and Airflow.</li>
+                                    <li>Automated legacy mainframe data flows reducing latency by 35%.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="transaction-item">
+                            <div class="tx-header-row">
+                                <span class="tx-badge buy">BUY</span>
+                                <span class="tx-title">Software Engineer at Early Warning (Zelle)</span>
+                                <span class="tx-date">Feb 2020</span>
+                            </div>
+                            <div class="tx-details">
+                                <p><strong>Fulfillment Cost:</strong> 1.0 FTE | <strong>Routing:</strong> Scottsdale, AZ</p>
+                                <ul>
+                                    <li>Developed secure fintech backend REST services mapping transactions reliably using Java Spring Boot.</li>
+                                    <li>Built alert frameworks enabling rapid cloud transaction dispatch pipelines on AWS.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="transaction-item">
+                            <div class="tx-header-row">
+                                <span class="tx-badge div">DIVIDEND</span>
+                                <span class="tx-title">M.S. in Computer Science - Arizona State University</span>
+                                <span class="tx-date">Jun 2020</span>
+                            </div>
+                            <div class="tx-details">
+                                <p><strong>Yield Type:</strong> Academic Credentials | <strong>Focus:</strong> Data Mining &amp; Distributed Systems</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+                
+                <!-- About Section -->
+                <section id="about" class="rh-card">
+                    <h3 class="card-heading">Investor Relations <span class="card-sub">About Shubham</span></h3>
+                    <p class="about-text">
+                        Shubham Bakre is a senior platforms and AI systems engineer focused on building robust infrastructures, caching architectures, and LLM orchestration networks. With a history of scaling backend operations at scale for retail giants and hospitality chains, he builds production-ready systems that handle millions of events cleanly.
+                    </p>
+                </section>
+            </main>
+            
+            <!-- SIDEBAR WIDGETS -->
+            <aside class="dashboard-sidebar">
+                
+                <!-- Buy Widget -->
+                <div class="order-widget" id="order-widget-sticky">
+                    <div class="widget-header">
+                        <button class="widget-tab active" data-action="buy">Buy SHUB</button>
+                        <button class="widget-tab" data-action="sell">Sell (Contract)</button>
+                    </div>
+                    
+                    <div class="widget-body">
+                        <div class="input-row">
+                            <label for="order-type">Order Type</label>
+                            <select id="order-type" class="widget-select">
+                                <option value="market">Market Order</option>
+                                <option value="limit">Limit Order</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-row">
+                            <label for="order-qty">Commitment (FTE)</label>
+                            <input type="number" id="order-qty" class="widget-input" value="1.0" min="0.1" max="1.0" step="0.1">
+                        </div>
+                        
+                        <div class="market-price-row">
+                            <span class="price-lbl">Market Rate</span>
+                            <span class="price-val" id="widget-market-rate">Negotiable (Competitive)</span>
+                        </div>
+                        
+                        <hr class="widget-divider">
+                        
+                        <div class="cost-summary-row">
+                            <span class="cost-lbl">Estimated Impact</span>
+                            <span class="cost-val text-green" id="widget-est-impact">10x Yield ROI</span>
+                        </div>
+                        
+                        <button class="btn execute-btn" id="btn-execute-order">Execute Buy Order</button>
                     </div>
                 </div>
 
-                <div class="bento-box glass-panel glow-effect span-vertical">
-                    <div class="bento-icon">⚙️</div>
-                    <h3>Frameworks & Tools</h3>
-                    <div class="pill-container">
-                        <span class="pill">Spring Boot</span>
-                        <span class="pill">Apache Spark</span>
-                        <span class="pill">Hadoop</span>
-                        <span class="pill">Docker</span>
-                        <span class="pill">Git</span>
-                        <span class="pill">PostgreSQL</span>
-                        <span class="pill">MySQL</span>
-                        <span class="pill">SQLite</span>
-                    </div>
-                </div>
-
-                <div class="bento-box glass-panel glow-effect span-2">
-                    <div class="bento-icon">☁️</div>
-                    <h3>Cloud Platforms</h3>
-                    <div class="pill-container">
-                        <span class="pill">GCP</span>
-                        <span class="pill">AWS</span>
-                        <span class="pill">Linux</span>
-                        <span class="pill">Windows</span>
+                <!-- Asset Profile / Stats -->
+                <div class="stats-widget rh-card">
+                    <h4 class="stats-heading">Key Statistics</h4>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-lbl">Founder &amp; Engineer</span>
+                            <span class="stat-val">Shubham Bakre</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-lbl">Headquarters</span>
+                            <span class="stat-val">Silicon Valley, CA</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-lbl">Active Code (SHUB)</span>
+                            <span class="stat-val">In-Production</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-lbl">Deployment Rate</span>
+                            <span class="stat-val">Daily</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-lbl">Core Sectors</span>
+                            <span class="stat-val">AI Platforms, Golang, Java</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-lbl">Target ROI</span>
+                            <span class="stat-val">> 400%</span>
+                        </div>
                     </div>
                 </div>
                 
-            </div>
-        </section>
-
-        <footer class="glass-panel">
-            <div class="footer-content">
-                <div class="footer-brand">Shubham Bakre</div>
-                <p>&copy; 2026 All Rights Reserved. Built with ❤️ and Modern Web Standards.</p>
-                <div class="footer-links">
-                    <a href="https://github.com/shubhambakre" target="_blank">GitHub</a>
-                    <a href="mailto:shubhambakre@gmail.com">Email</a>
+                <!-- Contact Links -->
+                <div class="links-widget rh-card">
+                    <h4 class="stats-heading">Investor Materials</h4>
+                    <div class="materials-list">
+                        <a href="mailto:shubhambakre@gmail.com" class="material-link">📧 Email Inquiry</a>
+                        <a href="https://linkedin.com/in/shubhambakre" target="_blank" rel="noopener" class="material-link">🔗 LinkedIn Profile</a>
+                        <a href="https://github.com/shubhambakre" target="_blank" rel="noopener" class="material-link">🐙 GitHub Codebase</a>
+                        <a href="assets/Resume.pdf" target="_blank" class="material-link">📄 Download Prospectus (Resume)</a>
+                    </div>
                 </div>
-            </div>
-        </footer>
-    </main>
+                
+            </aside>
+            
+        </div>
+    </div>
 
+    <!-- Scripts -->
     <script src="script.js"></script>
 </body>
 </html>

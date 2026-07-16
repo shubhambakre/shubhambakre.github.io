@@ -1,211 +1,350 @@
 /**
- * Shubham Bakre - AI & Software Engineer Portfolio
- * script.js
+ * Shubham Bakre - Interactive Robinhood-Style Portfolio Engine
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    initGlowEffects();
-    initTerminalTyping();
-    initScrollFallback();
     initParticles();
     initSandbox();
+    initRobinhoodDashboard();
 });
 
-/**
- * Adds the dynamic mouse tracking glow effect to all cards with .glow-effect
- */
-function initGlowEffects() {
-    const cards = document.querySelectorAll('.glow-effect');
-
-    cards.forEach(card => {
-        card.addEventListener('mousemove', e => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-        });
-    });
-}
-
-/**
- * Types out the Vertex AI interaction in the mock terminal
- */
-function initTerminalTyping() {
-    const terminalBody = document.getElementById('terminal-typing');
-    if (!terminalBody) return;
-
-    const commands = [
-        { type: 'cmd', text: 'python run_vertex_agent.py --query="top selling items"' },
-        { type: 'comment', text: '# Connecting to Vertex AI...' },
-        { type: 'comment', text: '# Generating SQL from Natural Language...' },
-        { type: 'out', text: '> SELECT item_name, SUM(quantity) as total FROM sales GROUP BY item_name ORDER BY total DESC LIMIT 5;' },
-        { type: 'comment', text: '# Executing against BigQuery...' },
-        { type: 'out', text: '> Result: [ AirPods Pro, Kindle Paperwhite, Echo Dot, PS5, iPad Air ]' },
-        { type: 'cmd', text: '' } // Final prompt
-    ];
-
-    let currentCmdIndex = 0;
-    let currentCharIndex = 0;
-    let isTyping = false;
-    let outputHTML = '';
-
-    function renderTerminal() {
-        terminalBody.innerHTML = outputHTML + '<span class="typing-cursor"></span>';
-    }
-
-    function typeNextChar() {
-        if (currentCmdIndex >= commands.length) return;
-
-        const cmd = commands[currentCmdIndex];
-        
-        if (cmd.type === 'cmd') {
-            if (currentCharIndex === 0) {
-                outputHTML += '<div><span class="term-cmd">$ </span>';
-            }
-            
-            if (currentCharIndex < cmd.text.length) {
-                outputHTML += cmd.text.charAt(currentCharIndex);
-                currentCharIndex++;
-                renderTerminal();
-                setTimeout(typeNextChar, Math.random() * 50 + 30);
-            } else {
-                outputHTML += '</div>';
-                currentCmdIndex++;
-                currentCharIndex = 0;
-                renderTerminal();
-                setTimeout(typeNextChar, 500);
-            }
-        } else {
-            // For output and comments, print entire line instantly
-            const cssClass = cmd.type === 'out' ? 'term-out' : 'term-comment';
-            outputHTML += `<div class="${cssClass}">${cmd.text}</div>`;
-            currentCmdIndex++;
-            renderTerminal();
-            setTimeout(typeNextChar, 800);
-        }
-    }
-
-    // Start typing after a short delay
-    setTimeout(typeNextChar, 1000);
-}
-
-/**
- * Fallback for scroll animations if CSS animation-timeline is not supported
- */
-function initScrollFallback() {
-    // Check if animation-timeline is supported
-    if (CSS.supports('animation-timeline: view()')) {
-        return; // CSS will handle it natively
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    });
-
-    document.querySelectorAll('.fade-in-scroll').forEach(el => {
-        observer.observe(el);
-    });
-}
-
-/**
- * Subtly animate the background with moving nodes
- * Very lightweight to maintain 60fps
- */
+/* ==========================================================================
+   1. Subtle Canvas Background Particles (Sleek Light Theme)
+   ========================================================================== */
 function initParticles() {
     const canvas = document.getElementById('particle-canvas');
     if (!canvas) return;
-    
     const ctx = canvas.getContext('2d');
+    
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;
-
+    
     const particles = [];
-    const numParticles = Math.min(width / 20, 50); // Scale based on screen size
-
+    const particleCount = Math.min(60, Math.floor((width * height) / 25000));
+    
     class Particle {
         constructor() {
             this.x = Math.random() * width;
             this.y = Math.random() * height;
-            this.vx = (Math.random() - 0.5) * 0.5;
-            this.vy = (Math.random() - 0.5) * 0.5;
-            this.radius = Math.random() * 1.5 + 0.5;
+            this.vx = (Math.random() - 0.5) * 0.4;
+            this.vy = (Math.random() - 0.5) * 0.4;
+            this.radius = Math.random() * 2 + 1;
         }
-
+        
         update() {
             this.x += this.vx;
             this.y += this.vy;
-
+            
             if (this.x < 0 || this.x > width) this.vx *= -1;
             if (this.y < 0 || this.y > height) this.vy *= -1;
         }
-
+        
         draw() {
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(59, 130, 246, 0.3)'; // Electric blue
+            // Light blue-gray subtle particles
+            ctx.fillStyle = 'rgba(79, 70, 229, 0.12)';
             ctx.fill();
         }
     }
-
-    for (let i = 0; i < numParticles; i++) {
+    
+    for (let i = 0; i < particleCount; i++) {
         particles.push(new Particle());
     }
-
+    
     function animate() {
         ctx.clearRect(0, 0, width, height);
-
+        
+        // Draw links between close particles
         for (let i = 0; i < particles.length; i++) {
             particles[i].update();
             particles[i].draw();
-
-            // Draw connections
+            
             for (let j = i + 1; j < particles.length; j++) {
                 const dx = particles[i].x - particles[j].x;
                 const dy = particles[i].y - particles[j].y;
-                const distance = Math.sqrt(dx * dx + dy * dy);
-
-                if (distance < 150) {
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                
+                if (dist < 120) {
                     ctx.beginPath();
-                    ctx.strokeStyle = `rgba(59, 130, 246, ${0.15 - distance / 1000})`;
-                    ctx.lineWidth = 0.5;
                     ctx.moveTo(particles[i].x, particles[i].y);
                     ctx.lineTo(particles[j].x, particles[j].y);
+                    // Very subtle connection lines
+                    ctx.strokeStyle = `rgba(79, 70, 229, ${0.06 - dist / 2000})`;
+                    ctx.lineWidth = 0.5;
                     ctx.stroke();
                 }
             }
         }
-
         requestAnimationFrame(animate);
     }
-
+    
     window.addEventListener('resize', () => {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
     });
-
+    
     animate();
 }
 
-/**
- * Interactive Sandbox Controller
- */
-function initSandbox() {
-    initSandboxTabs();
-    initGatewaySimulator();
-    initRAGSimulator();
+/* ==========================================================================
+   2. Robinhood Stock Chart & Order Widget Calculations
+   ========================================================================== */
+function initRobinhoodDashboard() {
+    const chartSvg = document.getElementById('chart-svg');
+    const pathLine = document.getElementById('chart-path-line');
+    const pathFill = document.getElementById('chart-path-fill');
+    const chartCursor = document.getElementById('chart-cursor');
+    const chartMarker = document.getElementById('chart-marker');
+    const chartTooltip = document.getElementById('chart-tooltip');
+    
+    const priceTicker = document.getElementById('stock-price');
+    const changeTicker = document.getElementById('stock-change-val');
+    const labelTicker = document.getElementById('stock-timeframe-label');
+    const tfButtons = document.querySelectorAll('.tf-btn');
+    const container = document.getElementById('interactive-chart-container');
+    
+    if (!chartSvg || !pathLine || !container) return;
+
+    // Timeframe trajectory data points
+    const datasets = {
+        '1D': {
+            defaultPrice: '$320,000',
+            defaultChange: '+$240 (0.08%)',
+            label: 'Today',
+            points: [
+                { x: 0, y: 319760, date: '9:30 AM', val: '$319,760', txt: 'Market Open - Platform baseline operational' },
+                { x: 10, y: 319800, date: '10:30 AM', val: '$319,800', txt: 'Automated workflow builds synced cleanly' },
+                { x: 20, y: 319720, date: '11:30 AM', val: '$319,720', txt: 'Testing gateway routing config limits' },
+                { x: 30, y: 319900, date: '12:30 PM', val: '$319,900', txt: 'Cache optimizations deploy to staging' },
+                { x: 40, y: 319850, date: '1:30 PM', val: '$319,850', txt: 'Analyzing latency profiles on fallbacks' },
+                { x: 50, y: 320000, date: '4:00 PM', val: '$320,000', txt: 'Market Close - Daily builds deployed' }
+            ]
+        },
+        '1W': {
+            defaultPrice: '$320,000',
+            defaultChange: '+$1,280 (0.40%)',
+            label: 'Past Week',
+            points: [
+                { x: 0, y: 318720, date: 'Monday', val: '$318,720', txt: 'Commit rate analysis checks initiated' },
+                { x: 10, y: 318900, date: 'Tuesday', val: '$318,900', txt: 'Refactored Go backend query pipelines' },
+                { x: 20, y: 319100, date: 'Wednesday', val: '$319,100', txt: 'Completed indexing benchmark profiles' },
+                { x: 30, y: 319400, date: 'Thursday', val: '$319,400', txt: 'Pushed profile documentation changes' },
+                { x: 40, y: 319680, date: 'Friday', val: '$319,680', txt: 'Consolidated developer hobby directory structure' },
+                { x: 50, y: 320000, date: 'Weekend', val: '$320,000', txt: 'Live portfolio Sandbox features completed' }
+            ]
+        },
+        '1M': {
+            defaultPrice: '$320,000',
+            defaultChange: '+$8,400 (2.70%)',
+            label: 'Past Month',
+            points: [
+                { x: 0, y: 311600, date: 'Week 1', val: '$311,600', txt: 'Evaluated multi-stage retrieval pipelines' },
+                { x: 10, y: 313000, date: 'Week 2', val: '$313,000', txt: 'Optimized vector similarity score logic' },
+                { x: 20, y: 315400, date: 'Week 3', val: '$315,400', txt: 'Completed gateway outage failover mechanics' },
+                { x: 30, y: 318000, date: 'Week 4', val: '$318,000', txt: 'Transitioned project names to official repos' },
+                { x: 40, y: 320000, date: 'Today', val: '$320,000', txt: 'Launched Robinhood dashboard interfaces' }
+            ]
+        },
+        '3Y': {
+            defaultPrice: '$320,000',
+            defaultChange: '+$96,000 (42.8%)',
+            label: 'Past 3 Years',
+            points: [
+                { x: 0, y: 224000, date: 'Feb 2023', val: '$224,000', txt: 'Hired as Software Engineer 3 at Walmart Labs' },
+                { x: 10, y: 242000, date: 'Aug 2023', val: '$242,000', txt: 'Deployed Walmart Replenishment platform modules' },
+                { x: 20, y: 265000, date: 'Mar 2024', val: '$265,000', txt: 'Developed BigQuery Natural Language SQL Chatbot' },
+                { x: 30, y: 282000, date: 'Nov 2024', val: '$282,000', txt: 'Designed cache-routing token bucket limits' },
+                { x: 40, y: 300000, date: 'Jul 2025', val: '$300,000', txt: 'Scaled replenishment APIs to 550M+ items' },
+                { x: 50, y: 320000, date: 'Feb 2026', val: '$320,000', txt: 'Promoted to Senior Software Engineer at Walmart Labs!' }
+            ]
+        },
+        'ALL': {
+            defaultPrice: '$320,000',
+            defaultChange: '+$185,000 (137.0%)',
+            label: 'All-Time',
+            points: [
+                { x: 0, y: 135000, date: '2018', val: '$135,000', txt: 'Started MS in Computer Science at ASU' },
+                { x: 10, y: 155000, date: 'Feb 2020', val: '$155,000', txt: 'Hired as SE at Early Warning / Zelle backend' },
+                { x: 20, y: 198000, date: 'Jun 2022', val: '$198,000', txt: 'Hired as SE 2 at Choice Hotels Big Data streaming' },
+                { x: 30, y: 224000, date: 'Feb 2023', val: '$224,000', txt: 'Hired as Software Engineer 3 at Walmart Labs' },
+                { x: 40, y: 275000, date: '2024', val: '$275,000', txt: 'Integrated Vertex AI and distributed SQL engines' },
+                { x: 50, y: 320000, date: 'Feb 2026', val: '$320,000', txt: 'Promoted to Senior Software Engineer (Walmart Labs)' }
+            ]
+        }
+    };
+
+    let activeTF = 'ALL';
+    let activePoints = [];
+
+    function renderChart(tf) {
+        activeTF = tf;
+        const set = datasets[tf];
+        activePoints = set.points;
+        
+        priceTicker.innerText = set.defaultPrice;
+        changeTicker.innerText = set.defaultChange;
+        labelTicker.innerText = set.label;
+
+        const w = 800;
+        const h = 300;
+        const padX = 20;
+        const padY = 20;
+
+        const minX = Math.min(...activePoints.map(p => p.x));
+        const maxX = Math.max(...activePoints.map(p => p.x));
+        const minY = Math.min(...activePoints.map(p => p.y));
+        const maxY = Math.max(...activePoints.map(p => p.y));
+
+        // Map data points to SVG viewBox space
+        activePoints.forEach(pt => {
+            pt.svgX = padX + ((pt.x - minX) / (maxX - minX || 1)) * (w - 2 * padX);
+            pt.svgY = h - padY - ((pt.y - minY) / (maxY - minY || 1)) * (h - 2 * padY);
+        });
+
+        // Generate line path
+        const linePath = activePoints.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.svgX} ${pt.svgY}`).join(' ');
+        pathLine.setAttribute('d', linePath);
+
+        // Generate filled path under the line
+        const fillPath = `${linePath} L ${activePoints[activePoints.length - 1].svgX} ${h} L ${activePoints[0].svgX} ${h} Z`;
+        pathFill.setAttribute('d', fillPath);
+    }
+
+    // Timeframe button listeners
+    tfButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tfButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderChart(btn.getAttribute('data-tf'));
+        });
+    });
+
+    // Hover crosshair tracking
+    container.addEventListener('mousemove', (e) => {
+        if (!activePoints.length) return;
+        
+        const rect = container.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const svgX = (mouseX / rect.width) * 800;
+
+        // Find closest point based on svgX coordinate
+        let closestPt = activePoints[0];
+        let minDist = Math.abs(activePoints[0].svgX - svgX);
+
+        for (let i = 1; i < activePoints.length; i++) {
+            const dist = Math.abs(activePoints[i].svgX - svgX);
+            if (dist < minDist) {
+                minDist = dist;
+                closestPt = activePoints[i];
+            }
+        }
+
+        // Move vertical crosshair line and point marker
+        chartCursor.setAttribute('x1', closestPt.svgX);
+        chartCursor.setAttribute('x2', closestPt.svgX);
+        chartCursor.style.display = 'block';
+
+        chartMarker.setAttribute('cx', closestPt.svgX);
+        chartMarker.setAttribute('cy', closestPt.svgY);
+        chartMarker.style.display = 'block';
+
+        // Update ticker values
+        priceTicker.innerText = closestPt.val;
+        
+        // Calculate dynamic relative change to starting point
+        const startingVal = activePoints[0].y;
+        const diff = closestPt.y - startingVal;
+        const pct = (diff / startingVal) * 100;
+        const sign = diff >= 0 ? '+' : '';
+        changeTicker.innerText = `${sign}$${diff.toLocaleString()} (${sign}${pct.toFixed(2)}%)`;
+        changeTicker.className = diff >= 0 ? 'change-val text-green' : 'change-val text-red';
+
+        // Position and update tooltip
+        chartTooltip.style.display = 'block';
+        chartTooltip.style.left = (closestPt.svgX / 800) * 100 + '%';
+        chartTooltip.style.top = (closestPt.svgY / 300) * 100 + '%';
+        
+        document.getElementById('tooltip-date').innerText = closestPt.date;
+        document.getElementById('tooltip-event').innerText = closestPt.txt;
+    });
+
+    // Reset ticker details on mouse leave
+    container.addEventListener('mouseleave', () => {
+        chartCursor.style.display = 'none';
+        chartMarker.style.display = 'none';
+        chartTooltip.style.display = 'none';
+        
+        const set = datasets[activeTF];
+        priceTicker.innerText = set.defaultPrice;
+        changeTicker.innerText = set.defaultChange;
+        changeTicker.className = 'change-val text-green';
+    });
+
+    // Startup render
+    renderChart('ALL');
+
+    /* ==========================================================================
+       3. Sidebar Buy Widget Logic (Calculator / Call-To-Action)
+       ========================================================================== */
+    const widgetTabs = document.querySelectorAll('.widget-tab');
+    const orderTypeSelect = document.getElementById('order-type');
+    const orderQtyInput = document.getElementById('order-qty');
+    const estImpact = document.getElementById('widget-est-impact');
+    const marketRate = document.getElementById('widget-market-rate');
+    const executeBtn = document.getElementById('btn-execute-order');
+
+    let widgetAction = 'buy';
+
+    widgetTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            widgetTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            widgetAction = tab.getAttribute('data-action');
+
+            if (widgetAction === 'sell') {
+                orderTypeSelect.value = 'limit';
+                marketRate.innerText = '$145 - $185 / hr';
+                executeBtn.innerText = 'Request Contract Proposal';
+            } else {
+                orderTypeSelect.value = 'market';
+                marketRate.innerText = 'Competitive Market Rate';
+                executeBtn.innerText = 'Execute Buy Order';
+            }
+            calculateImpact();
+        });
+    });
+
+    function calculateImpact() {
+        const qty = parseFloat(orderQtyInput.value) || 0;
+        if (widgetAction === 'sell') {
+            const contractVal = qty * 40 * 165; // hourly avg estimate
+            estImpact.innerText = `~$${contractVal.toLocaleString()}/wk`;
+        } else {
+            const yieldFactor = Math.round(qty * 10);
+            estImpact.innerText = `${yieldFactor}x Yield ROI`;
+        }
+    }
+
+    orderQtyInput.addEventListener('input', calculateImpact);
+    orderTypeSelect.addEventListener('change', calculateImpact);
+
+    executeBtn.addEventListener('click', () => {
+        const qty = orderQtyInput.value;
+        const mode = widgetAction === 'buy' ? 'Full-Time Employment' : 'Contract Architecture';
+        const type = orderTypeSelect.value;
+        const mailSubject = encodeURIComponent(`Buy Order Inquiry: Hiring Shubham Bakre (${mode})`);
+        const mailBody = encodeURIComponent(`Hi Shubham,\n\nWe would like to discuss a hiring inquiry for your services:\n- Commitment Type: ${mode}\n- Quantity (FTE): ${qty}\n- Order Execution Method: ${type}\n\nLet's coordinate a call to sync requirements.\n\nBest regards,\n[Your Name]`);
+        
+        window.location.href = `mailto:shubhambakre@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+    });
 }
 
-function initSandboxTabs() {
+/* ==========================================================================
+   4. Preserved Sandbox Simulators (LLM Gateway & RAG Stepper)
+   ========================================================================== */
+function initSandbox() {
+    // Sandbox Tabs Switcher
     const tabBtns = document.querySelectorAll('.sandbox-tab-btn');
     const contents = document.querySelectorAll('.sandbox-content');
     
@@ -221,6 +360,9 @@ function initSandboxTabs() {
             if (targetContent) targetContent.classList.add('active');
         });
     });
+
+    initGatewaySimulator();
+    initRAGSimulator();
 }
 
 function initGatewaySimulator() {
@@ -261,18 +403,17 @@ function initGatewaySimulator() {
         
         let latency;
         if (isOutage) {
-            latency = Math.floor(Math.random() * 30) + 130; // Failover latency
+            latency = Math.floor(Math.random() * 30) + 130;
         } else if (isSpike) {
-            latency = Math.floor(Math.random() * 50) + 140; // Queue congestion
+            latency = Math.floor(Math.random() * 50) + 140;
         } else {
-            latency = Math.floor(Math.random() * 25) + 80;  // Normal
+            latency = Math.floor(Math.random() * 25) + 80;
         }
         latVal.innerText = `${latency}ms`;
 
         savings += isSpike ? (Math.random() * 0.05 + 0.02) : (Math.random() * 0.008);
         saveVal.innerText = `$${savings.toFixed(2)}`;
 
-        // Random log decision
         const rand = Math.random();
         const clientIp = `192.168.${Math.floor(Math.random()*254)}.${Math.floor(Math.random()*254)}`;
         
@@ -298,7 +439,6 @@ function initGatewaySimulator() {
                 addLog(`GATEWAY: Routed to primary provider. Status: 200 OK. Latency: ${latency}ms`, 'term-out');
             }
         } else {
-            // Normal
             if (rand < 0.15) {
                 addLog(`INCOMING [Client: ${clientIp}] POST /v1/chat/completions (model: claude-3-5-sonnet)`, 'term-cmd');
                 addLog(`GATEWAY CACHE: Match found. Status: 200 OK (CACHED). Latency: 4ms`, 'term-out');
@@ -314,13 +454,12 @@ function initGatewaySimulator() {
         activeInterval = setInterval(tick, ms);
     }
 
-    // Interactive actions
     btnSpike.addEventListener('click', () => {
         isSpike = !isSpike;
         if (isSpike) {
             btnSpike.innerText = '🛑 Stop Traffic Spike';
-            btnSpike.style.background = 'rgba(251, 191, 36, 0.2)';
-            btnSpike.style.borderColor = '#fbbf24';
+            btnSpike.style.background = '#fef3c7';
+            btnSpike.style.borderColor = '#d97706';
             statusVal.innerText = 'CONGESTED';
             statusVal.className = 'metric-val status-orange';
             setSpeed(250);
@@ -339,7 +478,7 @@ function initGatewaySimulator() {
     });
 
     btnOutage.addEventListener('click', () => {
-        if (isOutage) return; // already in outage
+        if (isOutage) return;
         isOutage = true;
         btnOutage.disabled = true;
         btnOutage.innerText = '💥 Outage Active';
@@ -362,7 +501,6 @@ function initGatewaySimulator() {
         }, 8000);
     });
 
-    // Start
     setSpeed(1200);
     addLog('go-llm-gateway initialized. Listening on :8080...', 'term-comment');
     addLog('Configuration: Primary=claude-3-5-sonnet, Fallback=gemini-1.5-pro, CacheTTL=300s', 'term-comment');
@@ -406,11 +544,9 @@ function initRAGSimulator() {
             const data = datasets[query];
             if (!data) return;
 
-            // Update button states
             qButtons.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
-            // Reset steps
             steps.forEach(s => s.classList.remove('active'));
             vectorVis.innerText = 'Ready';
             vectorVis.classList.remove('animating');
@@ -421,7 +557,6 @@ function initRAGSimulator() {
 
             if (animationTimeout) clearTimeout(animationTimeout);
 
-            // Step 1: Embeddings
             steps[0].classList.add('active');
             vectorVis.innerText = 'Embedding query...';
             vectorVis.classList.add('animating');
@@ -430,20 +565,17 @@ function initRAGSimulator() {
                 vectorVis.innerText = data.vec;
                 vectorVis.classList.remove('animating');
 
-                // Step 2: Search
                 steps[1].classList.add('active');
                 docVis.innerHTML = 'Performing vector search against BigQuery...';
 
                 animationTimeout = setTimeout(() => {
                     docVis.innerHTML = data.docs;
 
-                    // Step 3: Faithfulness
                     steps[2].classList.add('active');
                     gaugeVal.style.width = `${data.faith}%`;
                     gaugeText.innerText = `${data.faith}% Grounded`;
 
                     animationTimeout = setTimeout(() => {
-                        // Step 4: Synthesis
                         steps[3].classList.add('active');
                         synthesisVis.innerText = '';
                         
