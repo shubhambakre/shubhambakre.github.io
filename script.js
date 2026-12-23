@@ -1,6 +1,6 @@
 /* ============================================================
    shubhambakre.com — behaviour
-   Three things only: theme, mobile nav, scroll state.
+   Minimal vanilla JS: theme, mobile nav, scroll state, reveal.
    ============================================================ */
 (function () {
   'use strict';
@@ -54,7 +54,10 @@
   /* ---- Active section in nav ------------------------------ */
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
   var sections = links
-    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .map(function (a) {
+      var href = a.getAttribute('href') || '';
+      return href.charAt(0) === '#' ? document.querySelector(href) : null;
+    })
     .filter(Boolean);
 
   if (sections.length && 'IntersectionObserver' in window) {
@@ -72,7 +75,7 @@
   /* ---- Reveal on first view (motion-safe) ----------------- */
   var motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
   if (motionOK && 'IntersectionObserver' in window) {
-    var targets = document.querySelectorAll('.block-head, .w-item, .role, .edu, .about-grid, .contact');
+    var targets = document.querySelectorAll('.block-head, .fde-card, .w-item, .cs-card, .role, .edu, .about-grid, .contact');
     var io = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
@@ -83,7 +86,7 @@
 
     targets.forEach(function (el, i) {
       el.classList.add('reveal');
-      el.style.transitionDelay = Math.min(i % 4, 3) * 55 + 'ms';
+      el.style.transitionDelay = Math.min(i % 4, 3) * 50 + 'ms';
       io.observe(el);
     });
   }

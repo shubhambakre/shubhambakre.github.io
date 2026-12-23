@@ -1,59 +1,38 @@
 # shubhambakre.com — Portfolio
 
-Static personal portfolio. One page, no framework, no build step. Served from
-GitHub Pages (`shubhambakre.github.io`) on the custom domain **shubhambakre.com**.
+Zero-build, static personal portfolio served via GitHub Pages (`shubhambakre.github.io`) on **shubhambakre.com**. No React, no bundler, no npm build step.
 
 ## File Structure
 
-```
-portfolio/
-├── index.html      ← main page (hero, projects, experience, skills)
-├── styles.css      ← all styles — dark glassmorphism theme
-├── script.js       ← terminal typing, particles, glow + scroll reveal
-├── lab.html        ← interactive experiments (NL2SQL diagram, game, essays)
-├── game.html       ← standalone game
-├── CNAME           ← custom domain (shubhambakre.com)
-├── robots.txt / sitemap.xml
+```text
+shubhambakre.github.io/
+├── index.html                                 # Main page (Hero, FDE workflow, 5-system stack, Experience, Skills, About)
+├── styles.css                                 # Cool-slate light/dark theme tokens, SVG diagram & @media print styles
+├── script.js                                  # Minimal vanilla JS (theme toggle, mobile nav, scroll spy, reveal)
+├── case-studies/
+│   ├── production-llm-stack.html              # 1-page design doc: gateway failover, asymmetric RAG & CI evals
+│   └── nl2sql-and-ratings-scale.html          # 1-page design doc: 550M-SKU NL2SQL & Ratings migration
+├── CNAME                                      # Custom domain (shubhambakre.com)
+├── robots.txt / sitemap.xml                   # SEO & sitemap including case-study pages
+├── lab.html / game.html                       # Standalone experiments
 └── assets/
     ├── favicon.svg
-    ├── og-share.png    ← social share card
+    ├── og-share.png / og-share.svg
     ├── photo.jpg
     └── resume.pdf
 ```
 
-## Deploying
-
-The site is a GitHub Pages project served from the default branch of
-`shubhambakre/shubhambakre.github.io`. To publish changes:
+## Local Preview
 
 ```bash
-git add -A
-git commit -m "your message"
-git push
+python3 -m http.server 8000
+# Open http://localhost:8000
 ```
 
-Pages rebuilds automatically; the custom domain is pinned by the `CNAME` file.
-Authentication uses the `gh` credential helper — no tokens are stored in the repo.
+## Design & Technical Stack
 
-## Updating Content
-
-All content is in `index.html`. Section anchors:
-
-| Section    | Search for        |
-|------------|-------------------|
-| Hero copy  | `id="hero"`       |
-| Projects   | `id="projects"`   |
-| Experience | `id="experience"` |
-| Skills     | `id="skills"`     |
-
-To add a project: copy any `<a class="project-card">` block inside `#projects`
-and edit the title, description, link, and tech pills. To update the resume,
-replace `assets/resume.pdf` with the same filename.
-
-## Tech
-
-- Plain HTML5 / CSS3 / vanilla JS — no dependencies, no build step
-- Google Fonts: Inter + Outfit + Fira Code (CDN)
-- Dark glassmorphism theme with animated particle background
-- Scroll-reveal via CSS `animation-timeline: view()` with IntersectionObserver fallback
-- Mobile responsive down to 360px
+- Semantic HTML5 + modern CSS custom properties + minimal vanilla JS
+- Typography: `Space Grotesk` (display), `Inter` (body), `JetBrains Mono` (metrics/code)
+- Light default + full dark mode respecting `prefers-color-scheme` and manual toggle
+- Print-friendly `@media print` stylesheets on `/case-studies/*.html`
+- Inline responsive SVG architecture diagrams and WCAG AA contrast
